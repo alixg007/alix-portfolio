@@ -185,25 +185,121 @@ body {
   background: repeating-linear-gradient(45deg, #cfcfca 0 10px, #d9d9d4 10px 20px);
 }
 
+/* Le diorama : trois images de même hauteur côte à côte, sans espace entre elles.
+   Chaque espace garde exactement les proportions de son image (--w / --h). */
+.studio-space {
+  flex: none;
+  height: 100%;
+  aspect-ratio: var(--w) / var(--h);
+}
+/* Téléphone : la bande défile à l'horizontale, avec un léger aimant sur chaque espace */
+@media (max-width: 1023px) {
+  .studio-strip {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+  }
+  .studio-space { scroll-snap-align: start; }
+}
+/* Ordinateur : la bande prend la largeur de la page, chaque espace au prorata de son image */
+@media (min-width: 1024px) {
+  .studio-space {
+    height: auto;
+    flex: var(--w) 1 0;
+    min-width: 0;
+  }
+}
+
 /* Les trois espaces apparaissent l'un après l'autre, rapidement */
 @keyframes space-in {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
 }
 .space-reveal {
   animation: space-in 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 150ms);
 }
-/* Sur téléphone, ils s'empilent et apparaissent au défilement */
-@media (max-width: 1023px) {
-  @supports (animation-timeline: view()) {
-    .space-reveal {
-      animation-delay: 0s;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
+
+/* Zones cliquables posées sur les objets dessinés.
+   Masquées : contour et étiquette au survol et au focus clavier seulement.
+   Affichées (.zones-shown) : toujours visibles, en pointillés. */
+.studio-zone {
+  position: absolute;
+  inset: 0;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: transparent;
+  transition: border-color 150ms, background-color 150ms;
 }
+.studio-zone:hover,
+.studio-zone:focus-visible {
+  border-color: var(--color-w-ink);
+  background: rgb(255 255 255 / 0.25);
+}
+.zone-label {
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-w-ink);
+  background: #fff;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-w-ink);
+  box-shadow: 2px 2px 0 var(--color-w-ink);
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.studio-zone:hover .zone-label,
+.studio-zone:focus-visible .zone-label,
+.zones-shown .zone-label { opacity: 1; }
+.zones-shown .studio-zone {
+  border-style: dashed;
+  border-color: rgb(29 29 31 / 0.45);
+  background: rgb(255 255 255 / 0.3);
+}
+.zones-shown .studio-zone:hover,
+.zones-shown .studio-zone:focus-visible { border-style: solid; border-color: var(--color-w-ink); }
+/* Le mug n'est pas cliquable : son texte reste lisible pour les lecteurs d'écran */
+.mug-zone {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.zones-shown .mug-zone {
+  inset: 0;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgb(29 29 31 / 0.35);
+  border-radius: 10px;
+  padding: 2px 4px;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+/* Parallaxe (pour plus tard) : les objets de premier plan glissent un peu plus vite */
+.parallax {
+  transform: translateX(calc(var(--scroll-x, 0) * var(--depth, 0) * -1px));
+  will-change: transform;
+}
+
+/* L'indice « Glissez pour visiter » */
+@keyframes nudge-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+.swipe-nudge { display: inline-block; animation: nudge-x 1.4s ease-in-out infinite; }
 
 @layer components {
 /* Boutons et étiquettes des fenêtres (d'après docs/popups/) */
@@ -294,5 +390,8 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   .space-reveal,
   .studio-dialog[open],
   .rec-dot,
-  .print-out { animation: none; }
+  .print-out,
+  .swipe-nudge { animation: none; }
+  .parallax { transform: none; }
+  .studio-strip { scroll-behavior: auto; }
 }

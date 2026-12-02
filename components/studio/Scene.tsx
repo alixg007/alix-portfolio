@@ -1,99 +1,172 @@
-import type { CSSProperties } from "react";
-import { mug, objects, spaces, type SpaceId } from "@/content/studio";
+"use client";
+
+import { useRef, useSyncExternalStore, type CSSProperties } from "react";
+import Image from "next/image";
+import { foreground, mug, objects, spaces, studioSettings, ui, type Zone } from "@/content/studio";
 
 /**
- * Le studio vu en coupe : bureau, salon et kitchenette côte à côte (ordinateur),
- * empilés (téléphone). En attendant les images de Spline, chaque espace est un bloc gris
- * où les objets sont des boutons étiquetés.
+ * Le studio : un seul diorama continu, en trois images de même hauteur qui se raccordent
+ * (bureau, salon, kitchenette). Tant qu'une image manque, un bloc gris la remplace.
  *
- * Emplacement des objets dans leur espace, en % (même calcul sur téléphone et ordinateur).
- * Quand les images arriveront, il suffira d'ajuster ces chiffres pour coller aux objets.
+ * - Ordinateur : les trois espaces se touchent et forment une bande à la largeur de la page.
+ * - Téléphone : la bande prend la hauteur de l'écran disponible et défile à l'horizontale,
+ *   avec un léger aimant sur chaque espace (voir .studio-strip dans globals.css).
+ * Les proportions des images ne sont jamais déformées.
  */
-const placement: Record<string, { left: string; top: string }> = {
-  // Bureau
-  diplomes: { left: "6%", top: "5%" },
-  liege: { left: "62%", top: "8%" },
-  "double-ecran": { left: "26%", top: "23%" },
-  manuscrit: { left: "5%", top: "43%" },
-  camera: { left: "60%", top: "61%" },
-  casier: { left: "8%", top: "66%" },
-  imprimante: { left: "50%", top: "83%" },
-  // Salon
-  vinyles: { left: "6%", top: "12%" },
-  boule: { left: "58%", top: "5%" },
-  projecteur: { left: "38%", top: "33%" },
-  valise: { left: "8%", top: "58%" },
-  table: { left: "48%", top: "74%" },
-  // Kitchenette
-  frigo: { left: "58%", top: "10%" },
-  casserole: { left: "8%", top: "34%" },
-  four: { left: "44%", top: "64%" },
-};
-// Sur ordinateur, les trois espaces forment une seule bande : seuls les bords extérieurs sont arrondis,
-// et un mur clair sépare les pièces
-const edgeRounding = ["lg:rounded-l-2xl", "lg:border-x-4 lg:border-white/70", "lg:rounded-r-2xl"];
-const mugPlacement = { left: "56%", top: "39%", maxWidth: "40%" };
-
 export default function Scene({ onOpen }: { onOpen: (id: string) => void }) {
-  return (
-    <div className="grid gap-3 lg:grid-cols-3 lg:items-end lg:gap-0">
-      {spaces.map((space, index) => (
-        <section
-          key={space.id}
-          aria-labelledby={`espace-${space.id}`}
-          className="space-reveal"
-          style={{ "--i": index } as CSSProperties}
-        >
-          <h2 id={`espace-${space.id}`} className="mb-1.5 px-1 text-sm font-bold lg:px-3">
-            {space.name}
-            <span className="font-normal text-w-muted"> : {space.role}</span>
-          </h2>
+  const stripRef = useRef<HTMLDivElement>(null);
+  const hintSeen = useSyncExternalStore(subscribeHint, getHintSeen, () => true);
 
-          <div className={`studio-ph relative aspect-[3/4] overflow-hidden rounded-2xl lg:aspect-[4/5] lg:rounded-none ${edgeRounding[index]}`}>
-            <p
-              aria-hidden="true"
-              className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-wide text-w-muted"
+  function handleScroll() {
+    const strip = stripRef.current;
+    if (!strip) return;
+    if (strip.scrollLeft > 24 && !hintSeen) markHintSeen();
+    // Parallaxe (pour plus tard) : on transmet la position du défilement aux objets de premier plan
+    if (foreground.length > 0) strip.style.setProperty("--scroll-x", String(strip.scrollLeft));
+  }
+
+  return (
+    <div className="relative h-full lg:h-auto">
+      <div
+        ref={stripRef}
+        onScroll={handleScroll}
+        aria-label={ui.studio}
+        role="region"
+        className={`studio-strip no-scrollbar flex h-full lg:h-auto lg:overflow-hidden lg:rounded-2xl ${
+          studioSettings.showZones ? "zones-shown" : ""
+        }`}
+      >
+        {spaces.map((space, index) => (
+          <section
+            key={space.id}
+            aria-labelledby={`espace-${space.id}`}
+            className="studio-space space-reveal relative overflow-hidden"
+            style={{ "--w": space.image.width, "--h": space.image.height, "--i": index } as CSSProperties}
+          >
+            {space.image.src ? (
+              <Image
+                src={space.image.src}
+                alt=""
+                fill
+                priority={index === 0}
+                sizes="(min-width: 1024px) 33vw, 120vh"
+                className="object-cover"
+              />
+            ) : (
+              <>
+                <div aria-hidden="true" className="studio-ph absolute inset-0" />
+                {/* Cloison provisoire : sur les images, elle sera dessinée */}
+                {index > 0 && <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-white/70" />}
+                <p
+                  aria-hidden="true"
+                  className="absolute bottom-2 right-3 font-mono text-[9px] uppercase tracking-wide text-w-muted"
+                >
+                  Image : {space.id}.png
+                </p>
+              </>
+            )}
+
+            {/* Le nom de l'espace : une petite étiquette posée dans le décor */}
+            <h2
+              id={`espace-${space.id}`}
+              style={{ left: `${space.label.left}%`, top: `${space.label.top}%` }}
+              className="absolute rounded-md bg-white/85 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-w-ink"
             >
-              Image : {spaceImageLabel[space.id]}
-            </p>
+              {space.name}
+              <span className="sr-only"> : {space.role}</span>
+            </h2>
 
             <ul>
               {objects
                 .filter((object) => object.space === space.id)
                 .map((object) => (
-                  <li key={object.id} className="absolute" style={placement[object.id]}>
+                  <li key={object.id} className="absolute" style={zoneStyle(object.zone)}>
                     <button
                       type="button"
                       onClick={() => onOpen(object.id)}
                       aria-haspopup="dialog"
                       aria-label={object.name}
-                      className="flex min-h-11 items-center rounded-lg border-[1.5px] border-w-ink bg-white px-3 text-[13px] font-semibold leading-tight text-w-ink shadow-[3px_3px_0_var(--color-w-ink)] transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-[1px_1px_0_var(--color-w-ink)]"
+                      className="studio-zone"
                     >
-                      {object.short}
+                      <span className="zone-label">{object.short}</span>
                     </button>
                   </li>
                 ))}
 
               {space.id === "bureau" && (
                 // Le mug n'est pas cliquable : il situe d'un coup d'œil
-                <li className="absolute" style={mugPlacement}>
-                  <p className="rounded-lg border-[1.5px] border-dashed border-w-ink/50 bg-white/70 px-2 py-1 text-[11px] leading-tight text-w-ink">
-                    <span className="font-semibold">{mug.name}</span>
-                    <br />
-                    {mug.label}
+                <li className="absolute" style={zoneStyle(mug.zone)}>
+                  <p className="mug-zone">
+                    <span className="font-semibold">{mug.name}</span> · {mug.label}
                   </p>
                 </li>
               )}
             </ul>
-          </div>
-        </section>
-      ))}
+
+            {/* Premier plan avec parallaxe (pour plus tard, vide pour l'instant) */}
+            {foreground
+              .filter((item) => item.space === space.id)
+              .map((item) => (
+                <div
+                  key={item.src}
+                  aria-hidden="true"
+                  className="parallax pointer-events-none absolute"
+                  style={{ ...zoneStyle(item.zone), "--depth": item.depth } as CSSProperties}
+                >
+                  <Image src={item.src} alt="" fill sizes="40vw" className="object-contain" />
+                </div>
+              ))}
+          </section>
+        ))}
+      </div>
+
+      {/* Au premier passage sur téléphone : un petit indice pour inviter à glisser */}
+      {!hintSeen && (
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-w-ink/85 px-4 py-2 text-sm font-semibold text-white lg:hidden"
+        >
+          {ui.swipeHint}
+          <span className="swipe-nudge">→</span>
+        </p>
+      )}
     </div>
   );
 }
 
-const spaceImageLabel: Record<SpaceId, string> = {
-  bureau: "le bureau",
-  salon: "le salon",
-  kitchenette: "la kitchenette",
-};
+function zoneStyle(zone: Zone): CSSProperties {
+  return { left: `${zone.left}%`, top: `${zone.top}%`, width: `${zone.width}%`, height: `${zone.height}%` };
+}
+
+/* L'indice « Glissez » n'apparaît qu'au premier passage : on s'en souvient dans le navigateur */
+const HINT_KEY = "studio-indice-glisser-vu";
+const HINT_EVENT = "studio-indice-glisser";
+let hintSeenInMemory = false;
+
+function getHintSeen() {
+  if (hintSeenInMemory) return true;
+  try {
+    return window.localStorage.getItem(HINT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markHintSeen() {
+  hintSeenInMemory = true;
+  try {
+    window.localStorage.setItem(HINT_KEY, "1");
+  } catch {
+    // Navigation privée : on s'en souvient seulement pendant la visite
+  }
+  window.dispatchEvent(new Event(HINT_EVENT));
+}
+
+function subscribeHint(callback: () => void) {
+  window.addEventListener(HINT_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(HINT_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}

@@ -15,19 +15,21 @@ export default function Studio() {
 
   return (
     <div className="min-h-svh bg-[#e9e7e1] text-w-ink">
+      {/* Téléphone : la page tient dans l'écran (au-dessus de la barre de contact) ;
+          le studio prend toute la hauteur qui reste et défile à l'horizontale. */}
       <main
         id="contenu"
-        className="pb-[calc(var(--bar-h)+24px)] pl-4 pr-[calc(76px+16px)] pt-6 lg:pl-10 lg:pr-[calc(76px+40px)] lg:pt-10"
+        className="flex h-[calc(100svh-var(--bar-h))] flex-col pr-[76px] lg:block lg:h-auto lg:pb-[calc(var(--bar-h)+24px)] lg:pl-10 lg:pr-[calc(76px+40px)] lg:pt-10"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="flex h-full flex-col lg:mx-auto lg:block lg:h-auto lg:max-w-6xl">
           {/* La présentation, visible tout de suite */}
-          <header className="max-w-2xl">
-            <h1 className="text-2xl font-bold leading-tight lg:text-3xl">{presentation.hello}</h1>
-            <p className="mt-2 text-[15px] leading-relaxed lg:text-base">{presentation.text}</p>
-            <p className="mt-4 font-semibold">{presentation.invitation}</p>
+          <header className="shrink-0 px-4 pb-3 pt-4 lg:max-w-2xl lg:p-0">
+            <h1 className="text-xl font-bold leading-tight lg:text-3xl">{presentation.hello}</h1>
+            <p className="mt-1.5 text-sm leading-snug lg:mt-2 lg:text-base lg:leading-relaxed">{presentation.text}</p>
+            <p className="mt-2.5 text-sm font-semibold lg:mt-4 lg:text-base">{presentation.invitation}</p>
           </header>
 
-          <div className="mt-6 lg:mt-8">
+          <div className="min-h-[300px] flex-1 lg:mt-8">
             <Scene onOpen={setOpenId} />
           </div>
         </div>
