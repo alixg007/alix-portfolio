@@ -5,28 +5,33 @@
 ## Les documents de référence
 
 Avant de coder, lis ces fichiers. Ils font foi :
-- `docs/brief-portfolio.md` : le concept, les quatre pôles, l'identité visuelle, les choix techniques ;
-- `docs/wireframes.md` et les images de `docs/wireframes/` : la structure de chaque écran, en mobile et en desktop.
+- `docs/brief-portfolio.md` : le concept du studio en enfilade, les objets, les fenêtres, les choix techniques ;
+- `docs/contenu-studio.md` : tous les textes du site, objet par objet, et les liens ;
+- `docs/popups/` : une maquette HTML par fenêtre (390 × 844), à suivre pour la structure et les interactions. Ces fichiers sont des maquettes, pas du code à copier tel quel ;
+- `docs/assets/` : les images et fichiers fournis (diapos Keeply'on, CV).
+
+`docs/wireframes.md` et `docs/wireframes/` décrivent l'ancien concept (ville à quatre quartiers) : **ils sont dépassés**.
 
 En cas de conflit entre le code existant et ces documents, **ce sont les documents qui priment**.
 
 ## Décisions qui changent le code existant
 
-- **Le monde est une ville illustrée en 2D, avec quatre quartiers.** Ce n'est plus un monde 3D à cinq îlots.
-- Le « monde des âmes en 3D » (React Three Fiber, `components/depths/SoulWorld.tsx`, `lib/soulTerrain.ts`) ne correspond plus au projet. **Ne le supprime pas sans l'accord d'Alix,** mais ne construis plus rien dessus.
-- La profondeur vient de couches 2D qui bougent au défilement, et non de la 3D.
-- Les illustrations viendront de Claude Design (SVG en calques nommés). En attendant, utilise des zones de remplacement neutres.
+- **Le monde est un studio en enfilade vu en coupe** (bureau, salon, kitchenette). Ce n'est plus une ville à quatre quartiers, ni un monde 3D.
+- **On arrive directement dans le studio.** La page façon LinkedIn et le bouton « Creuser sous la surface » sont abandonnés.
+- L'ancien code (`components/depths/`, `lib/soulTerrain.ts`, `components/surface/`, `components/world/`, `content/world.ts`) ne correspond plus au projet. **Débranche-le sans le supprimer** : Alix doit donner son accord avant toute suppression. Ne construis plus rien dessus.
+- Pas de 3D en direct : le studio sera fait d'images PNG exportées de Spline. En attendant, utilise des blocs gris de remplacement.
 
 ## Règles de contenu
 
-- **N'invente rien sur Alix.** Utilise uniquement ce qui figure dans `docs/` et `content/profile.ts`. Si une information manque, laisse un emplacement `[À ÉCRIRE]` et signale-le.
+- **N'invente rien sur Alix.** Utilise uniquement ce qui figure dans `docs/` (d'abord `docs/contenu-studio.md`). Si une information manque, laisse un emplacement `[À ÉCRIRE]` et signale-le.
 - **Rien de confidentiel sur Orange :** ni données, ni noms d'outils internes, ni captures internes, ni logo.
 - Le site **vouvoie** le visiteur. Tous les textes sont en français.
 
 ## Règles d'expérience
 
-- Mobile d'abord : 390 px, barre de navigation fixe en bas, cibles tactiles d'au moins 44 px.
-- Le texte reste toujours sur un panneau uni, lisible au-dessus de l'illustration.
+- Mobile d'abord : 390 px, barre de contact toujours visible, cibles tactiles d'au moins 44 px.
+- Les fenêtres s'ouvrent au centre sans toucher les bords de l'écran ; le texte reste sur un fond uni, lisible.
+- Le visuel passe avant le texte. Pas de rangées de cartes identiques (« trop IA »).
 - Respect de `prefers-reduced-motion`. Tout le contenu existe en HTML accessible.
 - Aucune lecture automatique de son. Le lecteur Spotify se lance seulement au clic.
 

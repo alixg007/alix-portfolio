@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pop-up Casier connecté</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Poppins:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d1d1f}a:hover{color:#c8372d}
+.ph{background:repeating-linear-gradient(45deg,#ececec 0 8px,#f6f6f6 8px 16px);border:1.5px dashed #8e8e8e;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 10px 'JetBrains Mono',monospace;color:#555;text-transform:uppercase;letter-spacing:.05em;padding:8px;box-sizing:border-box}
+.lbl{font:500 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#666;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;border:1.5px solid #1d1d1f}
+.nav{width:44px;height:44px;border-radius:50%;border:2px solid #f7a715;background:#273e4d;color:#f7a715;font-size:18px;font-weight:700;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;background:#d9d9d4">
+  <div class="ph" style="position:absolute;inset:0;border:none;border-radius:0;align-items:flex-start;padding-top:36px">Le studio, assombri derrière</div>
+  <div style="position:absolute;inset:0;background:rgba(29,29,31,.45)"></div>
+  <div role="dialog" aria-label="Casier connecté" style="position:absolute;left:12px;right:12px;bottom:24px;top:56px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column">
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 16px">
+      <div class="ph" style="width:64px;height:64px;flex-shrink:0">Casier</div>
+      <div style="flex:1;min-width:0"><p style="margin:0;font-size:18px;font-weight:700;line-height:1.2">Projet start-up de Master</p></div>
+      <button type="button" aria-label="Fermer" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #1d1d1f;background:#fff;font-size:18px">×</button>
+    </div>
+
+    <div style="padding:0 16px 10px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0">
+      <p style="margin:0;font-size:13px;line-height:1.45"><b>Keeply'on</b>, une laverie connectée dans les salles de sport. Construite à quatre, en six mois, de l'idée au pitch.</p>
+
+      <!-- Le casier ouvert : la porte est rabattue à gauche, le pitch défile à l'intérieur -->
+      <div style="position:relative;height:262px;background:#273e4d;border-radius:14px;padding:12px 12px 12px 34px;box-sizing:border-box">
+        <!-- porte ouverte, vue de biais -->
+        <div aria-hidden="true" style="position:absolute;left:-2px;top:8px;bottom:8px;width:26px;background:#1d2f3b;border-radius:4px 10px 10px 4px;transform:skewY(-6deg);box-shadow:inset -3px 0 0 #f7a715">
+          <span style="position:absolute;right:6px;top:46%;width:5px;height:22px;border-radius:3px;background:#f7a715"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font:700 13px Poppins,sans-serif;color:#fff">Casier n° 07 · <span style="color:#f7a715">le pitch</span></span>
+          <span style="font:500 10px 'JetBrains Mono',monospace;color:#9fb6c4">{{ pos }}</span>
+        </div>
+        <img src="{{ src }}" alt="{{ alt }}" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#fff">
+        <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+          <button type="button" class="nav" aria-label="Diapo précédente" onClick="{{ prev }}">‹</button>
+          <p style="flex:1;margin:0;font-size:11px;line-height:1.35;color:#fff;text-align:center">{{ caption }}</p>
+          <button type="button" class="nav" aria-label="Diapo suivante" onClick="{{ next }}">›</button>
+        </div>
+      </div>
+
+      <!-- Étiquette de linge accrochée au casier : mon rôle -->
+      <div style="display:flex;gap:10px;align-items:stretch">
+        <div style="flex:1.15;position:relative;background:#fff;border:2px solid #266d9d;border-radius:4px 14px 14px 4px;padding:10px 10px 10px 22px;transform:rotate(-1.5deg)">
+          <span aria-hidden="true" style="position:absolute;left:7px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:2px solid #266d9d;background:#fff"></span>
+          <p class="lbl" style="color:#266d9d">Étiquette · mon rôle</p>
+          <p style="margin:4px 0 0;font-size:12px;line-height:1.35">Sur tous les fronts, comme toute l'équipe. Mais surtout : <b>coordonner et tenir les deadlines.</b></p>
+        </div>
+        <!-- Linge plié : ce que j'en retiens -->
+        <div style="flex:1;background:#f7a715;border-radius:10px;padding:10px;transform:rotate(2deg);box-shadow:0 4px 0 #d98f0b">
+          <p class="lbl" style="color:#273e4d">Plié, rangé, retenu</p>
+          <p style="margin:4px 0 0;font:700 13px/1.3 Poppins,sans-serif;color:#273e4d">« Avec un peu de volonté, tout est possible. »</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="display:flex;gap:8px;padding:12px 16px 20px;border-top:1.5px solid #e3e3e3">
+      <a href="Manuscrit.dc.html" class="btn" style="flex:1">← Objet précédent</a>
+      <a href="Diplomes.dc.html" class="btn" style="flex:1;background:#1d1d1f;color:#fff">Objet suivant →</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0 }; }
+  renderVals() {
+    const S = [
+      { src: "../assets/keeply/s1.jpg",  alt: "Couverture du pitch Keeply'on", caption: "Le logo : un K qui est aussi un T-shirt, une trace d'eau et une touche d'énergie." },
+      { src: "../assets/keeply/s10.jpg", alt: "Diapo La solution : déposez, on lave, retrouvez vos vêtements propres en 24 h", caption: "La solution : déposez, on lave, c'est propre en 24 h." },
+      { src: "../assets/keeply/s11.jpg", alt: "Diapo Parcours complet : du casier au vélo cargo", caption: "Le parcours du linge, du casier au vélo cargo." },
+      { src: "../assets/keeply/s19.jpg", alt: "Diapo Modèle de revenu : abonnements à 15 et 20 euros par mois", caption: "Deux abonnements, 15 € et 20 € par mois, zéro investissement pour les salles." },
+      { src: "../assets/keeply/s23.jpg", alt: "Diapo Stratégie go to market en trois temps", caption: "Le lancement en trois temps : salles partenaires, activation, fidélisation." }
+    ];
+    const n = S.length, i = this.state.i, s = S[i];
+    return {
+      ...s,
+      pos: (i + 1) + " / " + n,
+      prev: () => this.setState({ i: (i - 1 + n) % n }),
+      next: () => this.setState({ i: (i + 1) % n })
+    };
+  }
+}
+</script>
+</body>
+</html>
