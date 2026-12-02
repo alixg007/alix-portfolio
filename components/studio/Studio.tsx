@@ -15,13 +15,13 @@ export default function Studio() {
 
   return (
     <div className="min-h-svh bg-[#e9e7e1] text-w-ink">
-      {/* Téléphone : la page tient dans l'écran (au-dessus de la barre de contact) ;
+      {/* Téléphone : la page tient dans l'écran (au-dessus de l'inventaire et de la barre de contact) ;
           le studio prend toute la hauteur qui reste et défile à l'horizontale. */}
       <main
         id="contenu"
-        className="flex h-[calc(100svh-var(--bar-h))] flex-col pr-[76px] lg:block lg:h-auto lg:pb-[calc(var(--bar-h)+24px)] lg:pl-10 lg:pr-[calc(76px+40px)] lg:pt-10"
+        className="flex h-[calc(100svh-var(--bar-h)-var(--inv-h))] flex-col lg:block lg:h-auto lg:px-10 lg:pb-[calc(var(--bar-h)+var(--inv-h)+24px)] lg:pt-10"
       >
-        <div className="flex h-full flex-col lg:mx-auto lg:block lg:h-auto lg:max-w-6xl">
+        <div className="flex h-full flex-col lg:block lg:h-auto">
           {/* La présentation, visible tout de suite */}
           <header className="shrink-0 px-4 pb-3 pt-4 lg:max-w-2xl lg:p-0">
             <h1 className="text-xl font-bold leading-tight lg:text-3xl">{presentation.hello}</h1>

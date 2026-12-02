@@ -178,6 +178,8 @@ body {
 :root {
   /* Hauteur de la barre de contact (avec la zone du geste « accueil » de l'iPhone) */
   --bar-h: calc(64px + env(safe-area-inset-bottom));
+  /* Hauteur de la bande de l'inventaire, juste au-dessus */
+  --inv-h: 56px;
 }
 
 /* Bloc gris de remplacement, en attendant les images de Spline */
