@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pop-up Meuble à vinyles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d1d1f}a:hover{color:#c8372d}
+.ph{background:repeating-linear-gradient(45deg,#ececec 0 8px,#f6f6f6 8px 16px);border:1.5px dashed #8e8e8e;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 10px 'JetBrains Mono',monospace;color:#555;text-transform:uppercase;letter-spacing:.05em;padding:8px;box-sizing:border-box}
+.lbl{font:500 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#666;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;border:1.5px solid #1d1d1f}
+.wood{background:repeating-linear-gradient(90deg,#c9955f 0 22px,#c08a54 22px 24px,#cd9b66 24px 52px,#bf8750 52px 54px)}
+.fig{position:absolute;bottom:0;width:52px;text-align:center;line-height:1.1;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:0;cursor:pointer;font:600 9px Inter,sans-serif;color:#1d1d1f}
+.fig .head{width:22px;height:22px;border-radius:50%;background:repeating-linear-gradient(45deg,#ececec 0 4px,#f6f6f6 4px 8px);border:1.5px dashed #8e8e8e}
+.fig .body{width:30px;height:38px;border-radius:12px 12px 4px 4px;background:repeating-linear-gradient(45deg,#ececec 0 4px,#f6f6f6 4px 8px);border:1.5px dashed #8e8e8e}
+.fig .base{width:40px;height:6px;border-radius:3px;background:#1d1d1f}
+.fig.on .head,.fig.on .body{border:2px solid #c8372d;background:#fbe3df}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1.8s linear infinite}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;background:#d9d9d4">
+  <div class="ph" style="position:absolute;inset:0;border:none;border-radius:0;align-items:flex-start;padding-top:36px">Le studio, assombri derrière</div>
+  <div style="position:absolute;inset:0;background:rgba(29,29,31,.45)"></div>
+  <div role="dialog" aria-label="Meuble à vinyles" style="position:absolute;left:12px;right:12px;bottom:24px;top:56px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column">
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 16px">
+      <div class="ph" style="width:64px;height:64px;flex-shrink:0">Meuble vinyles</div>
+      <div style="flex:1;min-width:0"><p style="margin:0;font-size:18px;font-weight:700;line-height:1.2">Musique</p></div>
+      <button type="button" aria-label="Fermer" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #1d1d1f;background:#fff;font-size:18px">×</button>
+    </div>
+
+    <div style="padding:0 16px 10px;display:flex;flex-direction:column;flex:1;min-height:0;background:linear-gradient(#fff 0 58%,#f4efe6 58%)">
+
+      <!-- Bulle de la figurine choisie -->
+      <div style="position:relative;min-height:84px;margin-bottom:12px">
+        <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#fff;border:2px solid #1d1d1f;border-radius:16px;padding:10px 12px;box-shadow:3px 3px 0 #1d1d1f">
+            <p class="lbl">{{ selName }}</p>
+            <p style="margin:4px 0 6px;font-size:15px;font-weight:700">{{ selFav }}</p>
+            <a href="#" style="font-size:12px;font-weight:600">▶ L'écouter sur Spotify</a>
+          </div>
+          <span aria-hidden="true" style="position:absolute;bottom:-9px;width:16px;height:16px;background:#fff;border-right:2px solid #1d1d1f;border-bottom:2px solid #1d1d1f;transform:rotate(45deg);{{ arrow }}"></span>
+        </sc-if>
+        <sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding-top:24px;font-size:13px;color:#555;text-align:center">Touchez une figurine… ou lancez la platine.</p>
+        </sc-if>
+      </div>
+
+      <!-- Le dessus du meuble : six figurines, de gauche à droite -->
+      <div style="position:relative;height:96px">
+        <span aria-hidden="true" style="position:absolute;left:46px;top:6px;font-size:16px;color:#c8372d">♪</span>
+        <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+          <button type="button" class="{{ f.cls }}" style="{{ f.pos }}" onClick="{{ f.pick }}" aria-label="{{ f.aria }}">
+            <span class="head"></span><span class="body"></span><span class="base"></span><span>{{ f.name }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <!-- Le meuble, avec la platine intégrée dans la niche de gauche -->
+      <div class="wood" style="height:12px;border:2px solid #1d1d1f;border-radius:4px;margin:0 -6px"></div>
+      <div class="wood" style="height:150px;border:2px solid #1d1d1f;border-top:none;display:grid;grid-template-columns:1.5fr 1fr;gap:6px;padding:8px;box-sizing:border-box">
+        <div style="position:relative;background:#3d2716;border:2px solid #1d1d1f;border-radius:4px;overflow:hidden">
+          <!-- plateau vu de biais : le disque tourne dans un cercle écrasé -->
+          <div style="position:absolute;left:10px;top:34px;width:124px;height:124px;transform:scaleY(.42);transform-origin:top left">
+            <div class="{{ discClass }}" style="width:124px;height:124px;border-radius:50%;background:conic-gradient(from 0deg,#1d1d1f 0 20%,#333 20% 25%,#1d1d1f 25% 70%,#333 70% 75%,#1d1d1f 75%);position:relative">
+              <span style="position:absolute;inset:44px;border-radius:50%;background:#c8372d"></span>
+            </div>
+          </div>
+          <span aria-hidden="true" style="position:absolute;left:138px;top:22px;width:10px;height:10px;border-radius:50%;background:#efe6d8"></span>
+          <span aria-hidden="true" style="position:absolute;left:142px;top:28px;width:3px;height:52px;background:#efe6d8;transform-origin:top;{{ armStyle }}"></span>
+          <button type="button" onClick="{{ toggle }}" aria-label="{{ playLabel }}" style="position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:50%;border:2px solid #1d1d1f;background:#c8372d;color:#fff;font-size:14px;cursor:pointer">{{ playIcon }}</button>
+        </div>
+        <div style="background:#5b3a22;border:2px solid #1d1d1f;border-radius:4px;display:flex;align-items:flex-end;gap:2px;padding:6px;overflow:hidden">
+          <span style="width:6px;height:80%;background:#e0644f"></span><span style="width:4px;height:86%;background:#f3e3b8"></span><span style="width:7px;height:82%;background:#1d1d1f"></span><span style="width:5px;height:88%;background:#f2d48a"></span><span style="width:6px;height:80%;background:#266d9d"></span><span style="width:4px;height:85%;background:#c8372d"></span><span style="width:7px;height:83%;background:#f3e3b8"></span><span style="width:5px;height:87%;background:#1d1d1f"></span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:0 14px"><span style="width:8px;height:14px;background:#1d1d1f"></span><span style="width:8px;height:14px;background:#1d1d1f"></span></div>
+
+      <!-- Lecteur Spotify, visible une fois la platine lancée -->
+      <div style="margin-top:auto">
+        <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}">
+          <div class="ph" style="height:80px;flex-direction:column;gap:4px;text-transform:none">LECTEUR SPOTIFY OFFICIEL, FORMAT COMPACT<br>open.spotify.com/embed/playlist/1Y4iiDPp0FVOo4oxAu2mVS</div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;padding:12px 16px 20px;border-top:1.5px solid #e3e3e3">
+      <a href="Imprimante.dc.html" class="btn" style="flex:1">← Objet précédent</a>
+      <a href="Boule.dc.html" class="btn" style="flex:1;background:#1d1d1f;color:#fff">Objet suivant →</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 0, playing: false }; }
+  renderVals() {
+    // g = groupe : MJ (et son duo avec Paul), les Beatles, Fleetwood Mac
+    const F = [
+      { name: "Michael", aria: "Michael Jackson", g: "mj" },
+      { name: "Paul",    aria: "Paul McCartney",  g: "beatles" },
+      { name: "John",    aria: "John Lennon",     g: "beatles" },
+      { name: "George",  aria: "George Harrison", g: "beatles" },
+      { name: "Ringo",   aria: "Ringo Starr",     g: "beatles" },
+      { name: "Fleetwood Mac", aria: "Fleetwood Mac", g: "fm" }
+    ];
+    const G = {
+      mj:      { name: "Michael Jackson & Paul McCartney · notre duo préféré", fav: "The Girl Is Mine", on: [0, 1] },
+      beatles: { name: "The Beatles · mon préféré", fav: "And Your Bird Can Sing", on: [1, 2, 3, 4] },
+      fm:      { name: "Fleetwood Mac · mon préféré", fav: "Future Games", on: [5] }
+    };
+    const step = 56, x0 = 2;
+    const sel = this.state.sel, playing = this.state.playing;
+    const grp = sel >= 0 ? G[F[sel].g] : null;
+    const figs = F.map((f, k) => ({
+      name: f.name, aria: f.aria,
+      cls: "fig" + (grp && grp.on.indexOf(k) >= 0 ? " on" : ""),
+      pos: "left:" + (x0 + k * step) + "px",
+      pick: () => this.setState({ sel: k === sel ? -1 : k })
+    }));
+    return {
+      figs,
+      hasSel: !!grp, noSel: !grp,
+      selName: grp ? grp.name : "", selFav: grp ? grp.fav : "",
+      arrow: sel >= 0 ? "left:" + (x0 + sel * step + 19) + "px" : "",
+      playing,
+      discClass: playing ? "spin" : "",
+      armStyle: playing ? "transform:rotate(30deg)" : "transform:rotate(0deg)",
+      playIcon: playing ? "❚❚" : "▶",
+      playLabel: playing ? "Arrêter la playlist" : "Lancer la playlist du site",
+      toggle: () => this.setState({ playing: !playing })
+    };
+  }
+}
+</script>
+</body>
+</html>

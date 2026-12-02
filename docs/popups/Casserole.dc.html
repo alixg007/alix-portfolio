@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pop-up Ça mijote</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d1d1f}a:hover{color:#c8372d}
+.ph{background:repeating-linear-gradient(45deg,#ececec 0 8px,#f6f6f6 8px 16px);border:1.5px dashed #8e8e8e;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 10px 'JetBrains Mono',monospace;color:#555;text-transform:uppercase;letter-spacing:.05em;padding:8px;box-sizing:border-box}
+.lbl{font:500 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#666;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;border:1.5px solid #1d1d1f}
+.ck{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;background:none;border:none;border-bottom:1.5px dashed #cfcfcf;padding:6px 0;font:inherit;font-size:13px;text-align:left;cursor:pointer;color:#1d1d1f}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;background:#d9d9d4">
+  <div class="ph" style="position:absolute;inset:0;border:none;border-radius:0;align-items:flex-start;padding-top:22px">Le studio, assombri derrière</div>
+  <div style="position:absolute;inset:0;background:rgba(29,29,31,.45)"></div>
+  <div role="dialog" aria-label="Ça mijote" style="position:absolute;left:12px;right:12px;bottom:24px;top:56px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column">
+    <div style="display:flex;gap:12px;align-items:center;padding:14px 16px 10px">
+      <div class="ph" style="width:64px;height:64px;flex-shrink:0">Casserole</div>
+      <div style="flex:1;min-width:0"><p style="margin:0;font-size:18px;font-weight:700;line-height:1.2">Ça mijote</p></div>
+      <button type="button" aria-label="Fermer" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #1d1d1f;background:#fff;font-size:18px">×</button>
+    </div>
+    <div style="padding:4px 16px 12px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0">
+      <p class="lbl">Ce que je cherche · cochez pour monter le plat</p>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ items }}" as="item" hint-placeholder-count="4">
+          <button type="button" class="ck" aria-pressed="{{ item.checked }}" onClick="{{ item.toggle }}">
+            <span style="width:22px;height:22px;border-radius:5px;border:2px solid #1d1d1f;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:700">{{ item.mark }}</span>
+            <span style="{{ item.textStyle }}">{{ item.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;padding-top:6px">
+        <sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;color:#555;margin-bottom:4px">~ ~ ~ ça fume ~ ~ ~</span></sc-if>
+        <div style="width:250px;display:flex;flex-direction:column-reverse;align-items:stretch">
+          <sc-for list="{{ layers }}" as="layer" hint-placeholder-count="2">
+            <div style="height:20px;border-radius:4px;margin-top:2px;{{ layer.style }}"></div>
+          </sc-for>
+        </div>
+        <div class="ph" style="width:290px;height:46px;border-radius:6px 6px 22px 22px;border-style:solid;border-color:#1d1d1f">Le plat à gratin de mamie</div>
+      </div>
+      <sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:6px">
+          <p style="margin:0;font-size:18px;font-weight:700">On passe à table ?</p>
+          <a href="Telephone.dc.html" class="btn" style="background:#1d1d1f;color:#fff">Discutons</a>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+        <p style="margin:0;font-size:11px;color:#555;text-align:center">{{ left }}</p>
+      </sc-if>
+      <p style="margin:0;font-size:11px;color:#555;text-align:center">Postes visés : communication, com digitale, chef de projet, événementiel, marque employeur · Lyon et sa région</p>
+    </div>
+    <div style="display:flex;gap:8px;padding:12px 16px 16px;border-top:1.5px solid #e3e3e3">
+      <a href="Rummikub.dc.html" class="btn" style="flex:1">← Objet précédent</a>
+      <a href="Four.dc.html" class="btn" style="flex:1;background:#1d1d1f;color:#fff">Objet suivant →</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { checked: [true, true, false, false] }; }
+  renderVals() {
+    const labels = ["Être sur plusieurs projets à la fois", "Une équipe qui fait confiance et laisse de la liberté", "De la créativité, un univers stimulant", "Du contact humain, des rencontres"];
+    const colors = ["#e0644f", "#f3e3b8", "#c8372d", "#f2d48a"];
+    const checked = this.state.checked;
+    const items = labels.map((label, i) => ({
+      label,
+      checked: checked[i],
+      mark: checked[i] ? "✓" : "",
+      textStyle: checked[i] ? "text-decoration:line-through;color:#777" : "",
+      toggle: () => { const c = checked.slice(); c[i] = !c[i]; this.setState({ checked: c }); }
+    }));
+    const n = checked.filter(Boolean).length;
+    const layers = checked.map((c, i) => c ? { style: "background:" + colors[i] } : null).filter(Boolean);
+    return { items, layers, allDone: n === 4, notDone: n < 4, left: n === 0 ? "Le plat est vide pour l'instant." : (4 - n) + " couche(s) avant de passer à table" };
+  }
+}
+</script>
+</body>
+</html>

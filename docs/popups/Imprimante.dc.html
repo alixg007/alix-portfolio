@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pop-up Imprimante</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d1d1f}a:hover{color:#c8372d}
+.ph{background:repeating-linear-gradient(45deg,#ececec 0 8px,#f6f6f6 8px 16px);border:1.5px dashed #8e8e8e;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 10px 'JetBrains Mono',monospace;color:#555;text-transform:uppercase;letter-spacing:.05em;padding:8px;box-sizing:border-box}
+.lbl{font:500 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#666;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;border:1.5px solid #1d1d1f}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;background:#d9d9d4">
+  <div class="ph" style="position:absolute;inset:0;border:none;border-radius:0;align-items:flex-start;padding-top:36px">Le studio, assombri derrière</div>
+  <div style="position:absolute;inset:0;background:rgba(29,29,31,.45)"></div>
+  <div role="dialog" aria-label="Imprimante" style="position:absolute;left:12px;right:12px;bottom:24px;top:230px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column">
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 16px">
+      <div class="ph" style="width:64px;height:64px;flex-shrink:0">Imprimante</div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><p style="margin:0;font-size:18px;font-weight:700;line-height:1.2">Version papier</p></div>
+      <button type="button" aria-label="Fermer" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #1d1d1f;background:#fff;font-size:18px">×</button>
+    </div>
+    <div style="padding:4px 16px 12px;display:flex;gap:14px;align-items:center;flex:1;min-height:0">
+      <img src="../assets/cv/apercu.jpg" alt="Aperçu du CV d'Alix Gruel" style="width:150px;height:212px;flex-shrink:0;object-fit:cover;object-position:top;border:1.5px solid #1d1d1f;border-radius:4px;box-shadow:0 6px 0 rgba(0,0,0,.12);transform:rotate(-2deg)">
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <p style="margin:0;font-size:13px;line-height:1.5">Vous préférez le format classique ? Voici mon CV.</p>
+        <a href="#" class="btn" style="background:#1d1d1f;color:#fff">Télécharger le CV (PDF)</a>
+        <p style="margin:0;font-size:11px;color:#555">Mis à jour en décembre 2026</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;padding:12px 16px 20px;border-top:1.5px solid #e3e3e3">
+      <a href="Liege.dc.html" class="btn" style="flex:1">← Objet précédent</a>
+      <a href="Jukebox.dc.html" class="btn" style="flex:1;background:#1d1d1f;color:#fff">Objet suivant →</a>
+    </div>
+  </div>
+  <p style="position:absolute;left:16px;right:16px;top:150px;margin:0;font:500 10px 'JetBrains Mono',monospace;color:#fff;text-transform:uppercase;letter-spacing:.06em">Fenêtre courte : peu de contenu, le studio reste plus visible</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

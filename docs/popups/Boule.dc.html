@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pop-up Boule à facettes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d1d1f}a:hover{color:#c8372d}
+.ph{background:repeating-linear-gradient(45deg,#ececec 0 8px,#f6f6f6 8px 16px);border:1.5px dashed #8e8e8e;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 10px 'JetBrains Mono',monospace;color:#555;text-transform:uppercase;letter-spacing:.05em;padding:8px;box-sizing:border-box}
+.lbl{font:500 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;margin:0}
+.tr{display:flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:10px 12px;min-height:24px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;border:1.5px solid #fff;color:#fff}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;background:#d9d9d4">
+  <div class="ph" style="position:absolute;inset:0;border:none;border-radius:0;align-items:flex-start;padding-top:36px">Le salon : la lumière baisse, des reflets tournent sur les murs</div>
+  <div style="position:absolute;inset:0;background:rgba(29,29,31,.55)"></div>
+  <p class="lbl" style="position:absolute;left:16px;right:16px;top:110px;color:#fff">INTERACTION, PAS UNE FENÊTRE CLASSIQUE : LA BOULE TOURNE, ON PASSE EN MODE SOMBRE, LA LUMIÈRE CHANGE, UNE PETITE CARTE APPARAÎT</p>
+  <div role="dialog" aria-label="Humeur du moment" style="position:absolute;left:24px;right:24px;top:250px;background:#1d1d1f;color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="display:flex;flex-direction:column;gap:2px"><p style="margin:0;font-size:20px;font-weight:700">Humeur du moment</p></div>
+      <button type="button" aria-label="Fermer" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;font-size:18px">×</button>
+    </div>
+    <div class="tr"><span style="font-weight:700">1</span><span style="font-size:13px"><b>I Love the Nightlife</b> · Alicia Bridges</span></div>
+    <div class="tr"><span style="font-weight:700">2</span><span style="font-size:13px"><b>Coming Up</b> · Paul McCartney</span></div>
+    <div class="tr"><span style="font-weight:700">3</span><span style="font-size:13px"><b>Celebrate the World</b> · Womack &amp; Womack</span></div>
+    <p style="margin:0;font-size:11px;color:#cfcfcf">Humeur mise à jour le [date] · elle change au fil des semaines</p>
+    <a href="Projecteur.dc.html" class="btn">Rallumer la lumière</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

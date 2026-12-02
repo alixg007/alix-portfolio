@@ -1,3 +1,5 @@
+> ⚠️ **Document dépassé depuis le 2 décembre 2026.** Il décrit l'ancien concept (ville à quatre quartiers). Le concept actuel est le studio en enfilade : voir `docs/brief-portfolio.md`, `docs/contenu-studio.md` et `docs/popups/`.
+
 # Wireframes du site
 
 Structure validée le 16 novembre 2026. Les images sont dans `docs/wireframes/` et les sources du canevas dans `docs/wireframes/source/`.

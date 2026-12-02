@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Inventaire</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d1d1f}a:hover{color:#c8372d}
+.ph{background:repeating-linear-gradient(45deg,#ececec 0 8px,#f6f6f6 8px 16px);border:1.5px dashed #8e8e8e;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 10px 'JetBrains Mono',monospace;color:#555;text-transform:uppercase;letter-spacing:.05em;padding:8px;box-sizing:border-box}
+.lbl{font:500 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#666;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;border:1.5px solid #1d1d1f}
+.it{width:52px;height:52px;border-radius:10px;background:#ececec;border:1.5px dashed #8e8e8e;display:flex;align-items:center;justify-content:center;font:500 8px monospace;color:#555;text-transform:uppercase;text-align:center;padding:2px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;background:#d9d9d4">
+  <div class="ph" style="position:absolute;left:0;top:0;bottom:0;right:76px;border:none;border-radius:0;align-items:center">Le studio en enfilade<br>(bureau, salon, kitchenette)</div>
+  <nav aria-label="Inventaire" style="position:absolute;right:0;top:0;bottom:0;width:76px;background:#1d1d1f;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0">
+    <button type="button" aria-label="Objets précédents" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff">▲</button>
+    <a href="Main.dc.html" class="it" style="background:#fff;border-style:solid;border-color:#c8372d">Double écran</a>
+    <a href="Camera.dc.html" class="it">Caméra</a>
+    <a href="Manuscrit.dc.html" class="it">Manus­crit</a>
+    <a href="Casier.dc.html" class="it">Casier</a>
+    <a href="Diplomes.dc.html" class="it">Diplômes</a>
+    <a href="Liege.dc.html" class="it">Liège</a>
+    <a href="Imprimante.dc.html" class="it">Impri­mante</a>
+    <a href="Jukebox.dc.html" class="it">Juke-box</a>
+    <a href="Boule.dc.html" class="it">Boule</a>
+    <a href="Projecteur.dc.html" class="it">Projec­teur</a>
+    <a href="Valise.dc.html" class="it">Valise</a>
+    <button type="button" aria-label="Objets suivants" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff">▼</button>
+  </nav>
+  <div style="position:absolute;right:84px;top:62px;background:#fff;border:1.5px solid #1d1d1f;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;box-shadow:3px 3px 0 #1d1d1f">Mon alternance</div>
+  <div style="position:absolute;left:16px;right:96px;bottom:24px;background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px">
+    <p class="lbl">Comment ça marche</p>
+    <p style="margin:0;font-size:12px;line-height:1.45">11 objets visibles, les flèches font défiler les 16. Au survol (ordinateur), une étiquette donne le nom. Sur téléphone, le nom apparaît en titre de la fenêtre au moment du clic.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

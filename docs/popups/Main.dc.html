@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pop-up Double écran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d1d1f}a:hover{color:#c8372d}
+.ph{background:repeating-linear-gradient(45deg,#ececec 0 8px,#f6f6f6 8px 16px);border:1.5px dashed #8e8e8e;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 10px 'JetBrains Mono',monospace;color:#555;text-transform:uppercase;letter-spacing:.05em;padding:8px;box-sizing:border-box}
+.lbl{font:500 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#666;margin:0}
+.blk{border:1.5px solid #cfcfcf;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.chip{border:1.5px solid #bdbdbd;border-radius:99px;padding:3px 9px;font-size:11px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:600;text-decoration:none;border:1.5px solid #1d1d1f}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1d1d1f;background:#d9d9d4">
+  <div class="ph" style="position:absolute;inset:0;border:none;border-radius:0;align-items:flex-start;padding-top:36px">Le studio, assombri derrière</div>
+  <div style="position:absolute;inset:0;background:rgba(29,29,31,.45)"></div>
+  <div role="dialog" aria-label="Double écran" style="position:absolute;left:12px;right:12px;bottom:24px;top:56px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column">
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 16px">
+      <div class="ph" style="width:64px;height:64px;flex-shrink:0">Double écran</div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><p style="margin:0;font-size:18px;font-weight:700;line-height:1.2">Une alternance chez Orange</p></div>
+      <button type="button" aria-label="Fermer" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #1d1d1f;background:#fff;font-size:18px">×</button>
+    </div>
+    <div style="padding:4px 16px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-height:0">
+      <div style="width:100%;background:#2b2b2d;border-radius:12px;padding:8px;box-sizing:border-box">
+        <div style="background:#f6f4ee;border-radius:5px;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#c8372d"></span><span style="width:7px;height:7px;border-radius:50%;background:#d9a441"></span><span style="width:7px;height:7px;border-radius:50%;background:#6a9a6e"></span><span class="lbl" style="margin-left:6px;font-size:9px">mes_missions.txt</span></div>
+          <p style="margin:0;font-size:12px;line-height:1.45">Deux ans d'alternance en communication chez Orange. J'étais autonome sur la communication interne, les contenus, les vidéos et les événements de la région Auvergne Rhône-Alpes, mon équipe étant à Marseille.</p>
+          <p style="margin:0;font-size:12px;line-height:1.45">J'ai couvert beaucoup d'événements en photo et en vidéo. Ce que j'y préférais : les coulisses, les métiers de l'ombre et le contact humain.</p>
+          <div style="display:flex;gap:18px;align-items:flex-end">
+            <div><p style="margin:0;font-size:30px;font-weight:700;line-height:1">450+</p><p style="margin:2px 0 0;font-size:10px;color:#555">personnes en convention</p></div>
+            <div><p style="margin:0;font-size:30px;font-weight:700;line-height:1">50+</p><p style="margin:2px 0 0;font-size:10px;color:#555">managers en séminaire</p></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px"><span class="chip">Communication interne</span><span class="chip">Contenus</span><span class="chip">Vidéo</span><span class="chip">Événements clients</span><span class="chip">Séminaires</span><span class="chip">Site intranet RSE</span></div>
+        </div>
+      </div>
+      <div style="width:100%;background:#2b2b2d;border-radius:12px;padding:8px;box-sizing:border-box">
+        <div style="background:#f6f4ee;border-radius:5px;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between"><span class="lbl" style="font-size:9px">recommandations · 1 / 2</span><span style="display:flex;gap:6px"><button type="button" aria-label="Précédente" style="width:32px;height:32px;border-radius:50%;border:1.5px solid #1d1d1f;background:#fff">‹</button><button type="button" aria-label="Suivante" style="width:32px;height:32px;border-radius:50%;border:1.5px solid #1d1d1f;background:#fff">›</button></span></div>
+          <figure style="margin:0;display:flex;flex-direction:column;gap:6px">
+            <blockquote style="margin:0;font-size:13px;line-height:1.45">« Sérieuse, rigoureuse et investie, elle s'est distinguée par sa capacité d'adaptation, son sens du collectif et ses qualités relationnelles. »</blockquote>
+            <figcaption style="font-size:11px;color:#555">Sophie H. ma tutrice</figcaption>
+          </figure>
+          <p style="margin:0;font-size:10px;color:#777">2 / 2 : « Elle a su mettre à profit sa connaissance des différents médias pour rédiger des contenus ou proposer des vidéos de qualité. » Frédérique M.</p>
+        </div>
+      </div>
+      <div style="width:120px;height:10px;background:#2b2b2d;border-radius:0 0 6px 6px"></div>
+      <div style="width:180px;height:8px;background:#2b2b2d;border-radius:6px"></div>
+    </div>
+    <div style="display:flex;gap:8px;padding:12px 16px 20px;border-top:1.5px solid #e3e3e3">
+      <a href="#" class="btn" style="flex:1">← Objet précédent</a>
+      <a href="Camera.dc.html" class="btn" style="flex:1;background:#1d1d1f;color:#fff">Objet suivant →</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
