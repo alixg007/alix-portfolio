@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { contact, objects, soon, ui } from "@/content/studio";
+import { useEffect, useRef } from "react";
+import { contact, objects, ui } from "@/content/studio";
 import {
   CameraWindow,
   CasierWindow,
@@ -12,17 +12,41 @@ import {
   LiegeWindow,
   ManuscritWindow,
 } from "@/components/studio/BureauWindows";
+import {
+  BouleWindow,
+  ProjecteurWindow,
+  TableWindow,
+  ValiseWindow,
+  VinylesWindow,
+} from "@/components/studio/SalonWindows";
+import { CasseroleWindow, FourWindow, FrigoWindow } from "@/components/studio/KitchenWindows";
 
-/** Les objets du bureau qui ont déjà leur fenêtre ; les autres affichent « Bientôt » */
-const bureauContent: Record<string, () => ReactNode> = {
-  "double-ecran": () => <DoubleEcranWindow />,
-  camera: () => <CameraWindow />,
-  manuscrit: () => <ManuscritWindow />,
-  casier: () => <CasierWindow />,
-  diplomes: () => <DiplomesWindow />,
-  liege: () => <LiegeWindow />,
-  imprimante: () => <ImprimanteWindow />,
-};
+/** Le contenu de la fenêtre de chaque objet */
+function WindowBody({ id, onClose, onContact }: { id: string; onClose: () => void; onContact: () => void }) {
+  switch (id) {
+    // Bureau
+    case "double-ecran": return <DoubleEcranWindow />;
+    case "camera": return <CameraWindow />;
+    case "manuscrit": return <ManuscritWindow />;
+    case "casier": return <CasierWindow />;
+    case "diplomes": return <DiplomesWindow />;
+    case "liege": return <LiegeWindow />;
+    case "imprimante": return <ImprimanteWindow />;
+    // Salon
+    case "vinyles": return <VinylesWindow />;
+    case "boule": return <BouleWindow onLightsOn={onClose} />;
+    case "projecteur": return <ProjecteurWindow />;
+    case "valise": return <ValiseWindow />;
+    case "table": return <TableWindow />;
+    // Kitchenette
+    case "casserole": return <CasseroleWindow onContact={onContact} />;
+    case "four": return <FourWindow />;
+    case "frigo": return <FrigoWindow />;
+    // Barre de contact
+    case "contact": return <ContactWindow />;
+    default: return null;
+  }
+}
 
 /**
  * La fenêtre des objets. On utilise la balise <dialog> du navigateur en mode « modal » :
@@ -56,6 +80,11 @@ export default function ObjectWindow({
 
   const name = isContact ? contact.objectName : object?.name;
   const title = isContact ? contact.title : object?.title;
+  // La boule à facettes n'est pas une fenêtre classique : une petite carte sombre, la lumière baisse
+  const isDisco = openId === "boule";
+  function closeWindow() {
+    dialogRef.current?.close();
+  }
 
   return (
     <dialog
@@ -66,7 +95,7 @@ export default function ObjectWindow({
       onClick={(event) => {
         if (event.target === event.currentTarget) dialogRef.current?.close();
       }}
-      className="studio-dialog"
+      className={`studio-dialog ${isDisco ? "is-disco" : ""}`}
     >
       {openId && (
         <div className="flex max-h-[inherit] min-h-0 flex-col">
@@ -74,7 +103,8 @@ export default function ObjectWindow({
           <div className="flex shrink-0 items-center gap-3 px-4 py-2.5">
             <div
               aria-hidden="true"
-              className="studio-ph grid size-16 shrink-0 place-items-center rounded-xl p-1 text-center font-mono text-[9px] uppercase leading-tight text-w-muted"
+              hidden={isDisco}
+              className="studio-ph grid size-16 shrink-0 place-items-center rounded-xl p-1 text-center font-mono text-[9px] uppercase leading-tight break-words hyphens-auto text-w-muted"
             >
               {name}
             </div>
@@ -85,7 +115,9 @@ export default function ObjectWindow({
               type="button"
               aria-label={ui.close}
               onClick={() => dialogRef.current?.close()}
-              className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-w-ink bg-white text-lg hover:bg-w-bg"
+              className={`grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] text-lg ${
+                isDisco ? "border-white bg-transparent text-white hover:bg-white/15" : "border-w-ink bg-white hover:bg-w-bg"
+              }`}
             >
               <span aria-hidden="true">×</span>
             </button>
@@ -93,17 +125,11 @@ export default function ObjectWindow({
 
           {/* Au milieu : le contenu, qui défile si besoin. La clé remet tout à zéro à chaque objet. */}
           <div key={openId} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-1">
-            {isContact ? (
-              <ContactWindow />
-            ) : bureauContent[openId] ? (
-              bureauContent[openId]()
-            ) : (
-              <Soon name={name ?? ""} />
-            )}
+            <WindowBody id={openId} onClose={closeWindow} onContact={() => onChange("contact")} />
           </div>
 
           {/* En bas : objet précédent / suivant */}
-          {object && (
+          {object && !isDisco && (
             <div className="flex shrink-0 gap-2 border-t-[1.5px] border-[#e3e3e3] px-4 pb-4 pt-3">
               <button
                 type="button"
@@ -126,16 +152,5 @@ export default function ObjectWindow({
         </div>
       )}
     </dialog>
-  );
-}
-
-function Soon({ name }: { name: string }) {
-  return (
-    <div className="studio-ph grid min-h-40 place-items-center rounded-xl p-4 text-center">
-      <p>
-        <span className="block font-mono text-[10px] uppercase tracking-wide text-w-muted">{name}</span>
-        <span className="mt-1 block text-xl font-bold">{soon}</span>
-      </p>
-    </div>
   );
 }

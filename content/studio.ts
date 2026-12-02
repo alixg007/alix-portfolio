@@ -116,8 +116,6 @@ export const mug = {
   zone: { left: 36, top: 44, width: 22, height: 12 } as Zone,
 };
 
-/** Fenêtre d'attente des objets du salon et de la kitchenette */
-export const soon = "Bientôt";
 
 /* ───────── Le bureau : contenu des fenêtres ───────── */
 
@@ -225,6 +223,140 @@ export const imprimante = {
   text: "Vous préférez le format classique ? Voici mon CV.",
   button: "Télécharger le CV (PDF)",
   updated: "Mis à jour en décembre 2026",
+};
+
+/* ───────── Le salon : contenu des fenêtres ───────── */
+
+export const spotifyPlaylist = {
+  url: "https://open.spotify.com/playlist/1Y4iiDPp0FVOo4oxAu2mVS",
+  // Lecteur officiel, affiché seulement quand on lance la platine (jamais de lecture automatique)
+  embed: "https://open.spotify.com/embed/playlist/1Y4iiDPp0FVOo4oxAu2mVS",
+};
+
+export type FigureGroup = "mj" | "beatles" | "fm";
+
+export const vinyles = {
+  hint: "Touchez une figurine… ou lancez la platine.",
+  // De gauche à droite sur le dessus du meuble
+  figures: [
+    { name: "Michael", full: "Michael Jackson", group: "mj" as FigureGroup },
+    { name: "Paul", full: "Paul McCartney", group: "beatles" as FigureGroup },
+    { name: "John", full: "John Lennon", group: "beatles" as FigureGroup },
+    { name: "George", full: "George Harrison", group: "beatles" as FigureGroup },
+    { name: "Ringo", full: "Ringo Starr", group: "beatles" as FigureGroup },
+    { name: "Fleetwood Mac", full: "Fleetwood Mac", group: "fm" as FigureGroup },
+  ],
+  // `lit` : les figurines qui s'allument ensemble ; url : null tant que le lien du titre manque
+  groups: {
+    mj: { title: "Michael Jackson & Paul McCartney · notre duo préféré", song: "The Girl Is Mine", lit: [0, 1], url: null as string | null },
+    beatles: { title: "The Beatles · mon préféré", song: "And Your Bird Can Sing", lit: [1, 2, 3, 4], url: null as string | null },
+    fm: { title: "Fleetwood Mac · mon préféré", song: "Future Games", lit: [5], url: null as string | null },
+  },
+  listen: "▶ L'écouter sur Spotify",
+  listenMissing: "[À COMPLÉTER : lien du titre]",
+  play: "Lancer la playlist du site",
+  stop: "Arrêter la playlist",
+  playerTitle: "Lecteur Spotify : la playlist du site",
+};
+
+export const boule = {
+  tracks: [
+    { title: "I Love the Nightlife", artist: "Alicia Bridges" },
+    { title: "Coming Up", artist: "Paul McCartney" },
+    { title: "Celebrate the World", artist: "Womack & Womack" },
+  ],
+  updatedBefore: "Humeur mise à jour le ",
+  updatedDate: "[À COMPLÉTER : date]",
+  updatedAfter: " · elle change au fil des semaines",
+  lightsOn: "Rallumer la lumière",
+};
+
+export const projecteur = {
+  label: "À l'affiche ce soir",
+  films: [
+    "La Ligne verte",
+    "Le Photographe de Mauthausen",
+    "Inglourious Basterds",
+    "Le Pianiste",
+    "Interstellar",
+    "Treize vies",
+    "Rain Man",
+    "Good Will Hunting",
+    "Cocktail",
+    "L'Éveil",
+    "Millénium",
+    "Seven",
+    "Stand by Me",
+    "Parasite",
+  ],
+};
+
+export const valise = {
+  tabs: [
+    { name: "Vietnam", photos: "[À COMPLÉTER : photos]", text: "Ce que le Vietnam m'a apporté : [À COMPLÉTER]" },
+    { name: "Amsterdam", photos: "[À COMPLÉTER : photos]", text: null },
+    { name: "Montagne", photos: "[À COMPLÉTER : photos]", text: null },
+    { name: "Randonnée", photos: "[À COMPLÉTER : photos]", text: null },
+  ],
+};
+
+export const table = {
+  rummikub: "Rummikub",
+  books: [
+    { title: "Kilomètre zéro", author: "Maud Ankaoua", note: "En cours" },
+    { title: "Sapiens", author: "Yuval Noah Harari", note: null },
+  ],
+  phone: {
+    from: "Mamie · maintenant",
+    message: "Lasagnes dimanche midi avec papy ? Et tu regarderas ma wifi 😘",
+  },
+  others: ["Mots mêlés et crayons", "Plante", "Tisane et bougie", "Plan de Lyon froissé"],
+};
+
+/* ───────── La kitchenette : contenu des fenêtres ───────── */
+
+export const casserole = {
+  label: "Ce que je cherche · cochez pour monter le plat",
+  items: [
+    "Être sur plusieurs projets à la fois",
+    "Une équipe qui fait confiance et laisse de la liberté",
+    "De la créativité, un univers stimulant",
+    "Du contact humain, des rencontres",
+  ],
+  dish: "Le plat à gratin de mamie",
+  // Les couches montent dans cet ordre, une par case cochée
+  layers: ["Sauce tomate", "Béchamel", "Pâte", "Gruyère et sa petite feuille de basilic"],
+  empty: "Le plat est vide pour l'instant.",
+  remaining: (n: number) => `${n} couche${n > 1 ? "s" : ""} avant de passer à table`,
+  done: "On passe à table ?",
+  doneButton: "Discutons",
+  bottomLine: "Postes visés : communication, com digitale, chef de projet, événementiel, marque employeur · Lyon et sa région",
+};
+
+export const four = {
+  intro: "Ce qui cuit en ce moment, et ce qui attend son tour.",
+  timer: "Minuteur · [À COMPLÉTER : date]",
+  // doneness : 0 = cru, 1 = doré. url : quand le projet est terminé, il sort du four et gagne son lien
+  dishes: [
+    { name: "Ce site", status: "Presque cuit", doneness: 0.85, url: null as string | null },
+    { name: "Automatisation", status: "Bientôt", doneness: 0.1, url: null as string | null },
+    { name: "Dashboard", status: "Bientôt", doneness: 0.1, url: null as string | null },
+  ],
+};
+
+export const frigo = {
+  magnets: [
+    { short: "Lasagnes", label: "On se fait un repas ?", color: "#e0644f" },
+    { short: "Vinyle", label: "J'ai aimé la playlist", color: "#1d1d1f" },
+    { short: "Ticket", label: "Rendez-vous à Lyon", color: "#d9a441" },
+    { short: "Trèfle", label: "Bonne chance !", color: "#2f7d4f" },
+    { short: "Carte postale", label: "Merci pour la visite", color: "#266d9d" },
+    { short: "Café", label: "On en reparle ?", color: "#7a4a2a" },
+  ],
+  counter: (n: number) => `${n} aimant${n > 1 ? "s" : ""} laissé${n > 1 ? "s" : ""} par les visiteurs. À vous !`,
+  chooseLabel: "Choisissez un aimant à coller sur la porte",
+  dragHint: "Faites glisser les aimants pour les déplacer.",
+  moveHelp: "Faites-le glisser, ou utilisez les flèches du clavier pour le déplacer.",
 };
 
 /* ───────── Contact : la machine à écrire ───────── */
