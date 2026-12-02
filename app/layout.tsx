@@ -7,10 +7,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Alix Gruel — Communication & gestion de projet",
   description:
-    "Portfolio d'Alix Gruel : communication interne, conduite du changement, IA générative appliquée à la communication et stratégie marketing.",
+    "Bonjour, moi c'est Alix. Faites comme chez vous, cliquez partout : bienvenue dans mon studio.",
   openGraph: {
     title: "Alix Gruel — Portfolio",
-    description: "Creusez sous la surface de mon profil LinkedIn.",
+    description: "Faites comme chez vous, cliquez partout.",
     images: ["/images/alix.jpg"],
     locale: "fr_FR",
     type: "website",
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full">
         <a
           href="#contenu"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-li-blue focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-w-ink focus:px-4 focus:py-2 focus:text-white"
         >
           Aller au contenu
         </a>

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Ancien code débranché (page LinkedIn, ville) : gardé, mais plus compilé
+    "archive/**",
   ]),
 ]);
 
