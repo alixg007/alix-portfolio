@@ -57,6 +57,13 @@ export default function Studio() {
         </div>
       </div>
 
+      {/* Boule à facettes : la lumière baisse et des reflets tournent sur les murs */}
+      {openId === "boule" && (
+        <div aria-hidden="true" className="disco-room pointer-events-none fixed inset-0 z-40">
+          <div className="disco-lights absolute inset-[-50%]" />
+        </div>
+      )}
+
       <ObjectWindow openId={openId} onChange={setOpenId} onClose={() => setOpenId(null)} />
     </div>
   );

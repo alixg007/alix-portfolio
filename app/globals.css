@@ -365,6 +365,27 @@ body {
 /* La page derrière ne défile pas tant qu'une fenêtre est ouverte */
 html:has(.studio-dialog[open]) { overflow: hidden; }
 
+/* Boule à facettes : une petite carte sombre, la pièce plonge dans le noir */
+.studio-dialog.is-disco {
+  width: min(340px, calc(100vw - 24px));
+  background: #17142a;
+  color: #fff;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.25), 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+.studio-dialog.is-disco::backdrop { background: transparent; }
+.disco-room { background: rgb(10 8 24 / 0.82); overflow: hidden; }
+.disco-lights {
+  background:
+    radial-gradient(circle at 20% 30%, rgb(255 220 150 / 0.35) 0 6px, transparent 8px),
+    radial-gradient(circle at 70% 20%, rgb(180 200 255 / 0.35) 0 5px, transparent 7px),
+    radial-gradient(circle at 40% 70%, rgb(255 170 220 / 0.35) 0 7px, transparent 9px),
+    radial-gradient(circle at 80% 60%, rgb(255 255 255 / 0.3) 0 4px, transparent 6px),
+    radial-gradient(circle at 55% 45%, rgb(255 230 160 / 0.3) 0 5px, transparent 7px);
+  background-size: 180px 180px;
+  animation: disco-spin 14s linear infinite;
+}
+@keyframes disco-spin { to { transform: rotate(360deg); } }
+
 /* Petits décors des fenêtres */
 .rec-dot { animation: blink 1.2s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
@@ -385,6 +406,53 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   to { transform: none; }
 }
 .print-out { animation: print-out 900ms ease-out both; }
+/* Salon et kitchenette */
+.wood { background: linear-gradient(180deg, #a8714a, #8a5a37); }
+.vinyl { background: repeating-radial-gradient(circle, #1b1b1b 0 2px, #2a2a2a 2px 4px); }
+.vinyl.is-spinning { animation: disco-spin 1.8s linear infinite; }
+.figure:hover > span:first-child { transform: translateY(-2px); }
+.projector-light { background: radial-gradient(ellipse at center, #fffdf3 0%, #f1ecdd 100%); }
+.beam {
+  background: linear-gradient(to top, rgb(247 167 21 / 0.55), rgb(247 167 21 / 0.08));
+  clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0);
+}
+.suitcase { background: #c8692e; box-shadow: inset 0 0 0 4px #8f4518; }
+.table-wood {
+  background-color: #b98552;
+  background-image: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.05) 0 2px, transparent 2px 38px);
+}
+.table-item { transition: translate 200ms ease; }
+.table-item:hover { translate: 0 -3px; }
+.steam { animation: steam 1.6s ease-in-out infinite; }
+@keyframes steam { 0%, 100% { translate: 0 2px; opacity: 0.6; } 50% { translate: 0 -2px; opacity: 1; } }
+@keyframes layer-in { from { translate: 0 -24px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+.layer-in { animation: layer-in 350ms ease-out both; }
+/* Les couches des lasagnes */
+.layer-tomato { background: linear-gradient(#d9442f, #b52f22); }
+.layer-bechamel { background: linear-gradient(#fbf4e2, #efe2c4); }
+.layer-pasta {
+  background:
+    radial-gradient(circle at 6px -2px, transparent 5px, #f2d48a 5.5px) 0 0 / 12px 100% repeat-x;
+}
+.layer-cheese {
+  background-color: #e9b949;
+  background-image:
+    radial-gradient(circle at 20% 40%, #b8731f 0 2px, transparent 3px),
+    radial-gradient(circle at 55% 65%, #c98326 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 80% 30%, #b8731f 0 2px, transparent 3px);
+  background-size: 34px 22px;
+}
+.basil {
+  width: 30px;
+  height: 18px;
+  background: linear-gradient(135deg, #4f9a3c, #2f6e24);
+  border-radius: 0 100% 0 100%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  rotate: -20deg;
+}
+.oven-glow { background: radial-gradient(ellipse at 50% 30%, #f3a64a 0%, #a2501c 70%, #5a2a10 100%); }
+@keyframes magnet-in { from { scale: 1.4; opacity: 0; } to { scale: 1; opacity: 1; } }
+.magnet-in { animation: magnet-in 250ms ease-out both; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
@@ -393,7 +461,13 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   .studio-dialog[open],
   .rec-dot,
   .print-out,
-  .swipe-nudge { animation: none; }
+  .swipe-nudge,
+  .disco-lights,
+  .vinyl.is-spinning,
+  .steam,
+  .layer-in,
+  .magnet-in { animation: none; }
+  .table-item:hover { translate: none; }
   .parallax { transform: none; }
   .studio-strip { scroll-behavior: auto; }
 }
