@@ -18,10 +18,10 @@ En deux minutes, on comprend qui est Alix, ce qui l'intéresse et pourquoi on au
   - **le salon** : la personnalité ;
   - **la kitchenette « Ce qui mijote »** : ce qu'Alix cherche, ses projets en cours, un mot des visiteurs.
 - À l'arrivée, les trois espaces **apparaissent l'un après l'autre, rapidement**. La **présentation en 3 lignes** est visible tout de suite.
-- Sur téléphone, les trois espaces **s'empilent au défilement**.
+- Sur téléphone, le studio reste **une seule bande continue** qu'on fait **défiler horizontalement avec le doigt**, comme un travelling le long du diorama (voir « Le rendu final du studio »).
 - **Un clic sur un objet** ouvre une fenêtre (texte, vidéo, lien) ou déclenche une petite interaction.
 - **Une barre de contact reste toujours visible** (objet : une machine à écrire).
-- **Un inventaire** : une colonne sur le côté droit liste les objets cliquables, avec des flèches ▲ ▼ pour défiler. Sur ordinateur, le nom apparaît au survol ; sur téléphone, il apparaît en titre de la fenêtre au clic.
+- **Un inventaire** : une **fine bande horizontale en bas de l'écran**, juste au-dessus de la barre « Discutons ! », sur téléphone comme sur ordinateur (elle remplace l'ancienne colonne à droite, qui prenait trop de place). De petites icônes ou étiquettes compactes y défilent horizontalement, avec des cibles tactiles d'au moins 44 px. Sur ordinateur, le nom apparaît au survol ; sur téléphone, il apparaît en titre de la fenêtre au clic. Le studio garde toute la largeur de l'écran.
 
 ## Les objets (liste figée le 1er décembre, détails mis à jour le 2 décembre)
 
@@ -44,7 +44,7 @@ En deux minutes, on comprend qui est Alix, ce qui l'intéresse et pourquoi on au
 | Kitchenette | Four allumé | Les projets en cours, comme des plats plus ou moins dorés |
 | Kitchenette | Frigo et aimants | Le visiteur colle un aimant choisi parmi six (aucun texte libre, rien à modérer) |
 | Barre de contact | Machine à écrire | Bouton e-mail (adresse non affichée), LinkedIn, CV |
-| Partout | Inventaire | Colonne à droite, objets à faire défiler |
+| Partout | Inventaire | Fine bande en bas, au-dessus de la barre de contact, objets à faire défiler |
 
 Les textes exacts de chaque objet sont dans **`docs/contenu-studio.md`**. La structure de chaque fenêtre est dans **`docs/popups/`** (une maquette HTML par objet, au format 390 × 844).
 
@@ -62,6 +62,19 @@ Les textes exacts de chaque objet sont dans **`docs/contenu-studio.md`**. La str
 - Une petite animation par espace (boule à facettes, vapeur…), coupée si `prefers-reduced-motion`.
 - Le léger mouvement de caméra viendra en version 2.
 - **En attendant les images :** des blocs gris de remplacement, avec les objets en zones cliquables étiquetées.
+
+## Le rendu final du studio (précisions du 2 décembre)
+
+- Le studio est **un seul long diorama continu**, vu en coupe comme une maison de poupée, avec un **léger angle de vue** (vue isométrique fixe, en 3/4, pas un plan à plat).
+- Le bureau, le salon et la kitchenette sont **trois parties d'une même pièce en enfilade**, séparées seulement par des cloisons dessinées.
+- L'image vient de Spline, en **3 PNG de même hauteur qui se raccordent parfaitement** : `bureau.png`, `salon.png`, `kitchenette.png`.
+- **Sur ordinateur :** les trois espaces se touchent, sans espace entre eux, et forment une seule bande continue, avec un rapport largeur/hauteur fixe.
+- **Sur téléphone :** les trois espaces ne s'empilent pas. Le studio reste une seule bande continue, **à la hauteur de l'écran disponible**, et on la fait **défiler horizontalement avec le doigt**, comme un travelling le long du diorama (référence : le portfolio de Sarah Fatmi). Le défilement est fluide, avec un **léger aimant** sur chaque espace. Un petit indice visuel invite à glisser au premier passage. L'inventaire et la barre de contact restent utilisables.
+- **L'angle de vue est porté par l'image :** on ne déforme jamais ses proportions.
+- Les noms des espaces sont de **petites étiquettes discrètes posées dans le décor**, pas des titres au-dessus des images.
+- Chaque objet cliquable est une zone positionnée **en pourcentage de l'image de son espace** (gauche, haut, largeur, hauteur). Les coordonnées sont dans `content/studio.ts`, pour les ajuster sur les objets dessinés.
+- Une fois les images en place, les zones cliquables deviennent **invisibles** par-dessus les objets, avec un léger contour et une étiquette **au survol et au focus clavier**. Un réglage permet de les afficher ou de les masquer.
+- **Gardé pour plus tard :** un effet de parallaxe sur quelques objets de premier plan pendant le défilement, coupé si `prefers-reduced-motion`. La structure est prête (liste `foreground` dans `content/studio.ts`), mais l'effet n'est pas activé en version 1.
 
 ## Identité
 
