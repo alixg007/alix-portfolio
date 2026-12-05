@@ -68,16 +68,10 @@ export default function Scene({ onOpen, evening }: { onOpen: (id: string) => voi
             <span key={space.id} aria-hidden="true" className="snap-point" style={{ left: `${space.snap}%` }} />
           ))}
 
-          {/* Le nom de chaque espace : une petite étiquette discrète */}
+          {/* Le nom de chaque espace : invisible à l'écran, lu par les lecteurs d'écran */}
           {spaces.map((space) => (
-            <h2
-              key={space.id}
-              id={`espace-${space.id}`}
-              style={{ left: `${space.label.left}%`, top: `${space.label.top}%` }}
-              className="absolute rounded-md bg-white/85 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-w-ink"
-            >
-              {space.name}
-              <span className="sr-only"> : {space.role}</span>
+            <h2 key={space.id} id={`espace-${space.id}`} className="sr-only">
+              {space.name} : {space.role}
             </h2>
           ))}
 
@@ -94,9 +88,7 @@ export default function Scene({ onOpen, evening }: { onOpen: (id: string) => voi
                       aria-haspopup="dialog"
                       aria-label={object.name}
                       className="studio-zone"
-                    >
-                      <span className="zone-label">{object.short}</span>
-                    </button>
+                    />
                   </li>
                 ))}
 

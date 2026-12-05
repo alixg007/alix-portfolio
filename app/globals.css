@@ -239,8 +239,8 @@ body {
   animation-delay: calc(var(--i, 0) * 150ms);
 }
 
-/* Zones cliquables posées sur les objets dessinés.
-   Masquées : contour et étiquette au survol et au focus clavier seulement.
+/* Zones cliquables posées sur les objets dessinés (sans étiquette : le nom est lu par les lecteurs d'écran).
+   Masquées : contour au survol et au focus clavier seulement.
    Affichées (.zones-shown) : toujours visibles, en pointillés. */
 .studio-zone {
   position: absolute;
@@ -259,23 +259,6 @@ body {
   border-color: var(--color-w-ink);
   background: rgb(255 255 255 / 0.25);
 }
-.zone-label {
-  pointer-events: none;
-  white-space: nowrap;
-  border-radius: 8px;
-  border: 1.5px solid var(--color-w-ink);
-  background: #fff;
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-w-ink);
-  box-shadow: 2px 2px 0 var(--color-w-ink);
-  opacity: 0;
-  transition: opacity 150ms;
-}
-.studio-zone:hover .zone-label,
-.studio-zone:focus-visible .zone-label,
-.zones-shown .zone-label { opacity: 1; }
 .zones-shown .studio-zone {
   border-style: dashed;
   border-color: rgb(29 29 31 / 0.45);

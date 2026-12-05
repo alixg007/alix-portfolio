@@ -17,13 +17,13 @@ export const presentation = {
 
 /**
  * Réglage des zones cliquables :
- * - true : les zones sont visibles (contour en pointillés + étiquette). Pratique pour vérifier
+ * - true : les zones sont visibles (contour en pointillés). Pratique pour vérifier
  *   qu'elles tombent bien sur les objets dessinés ;
- * - false : les zones sont invisibles par-dessus les objets ; un contour et l'étiquette
- *   apparaissent seulement au survol de la souris et au focus clavier.
+ * - false : les zones sont invisibles par-dessus les objets ; un contour
+ *   apparaît seulement au survol de la souris et au focus clavier.
  */
 export const studioSettings = {
-  showZones: true,
+  showZones: false,
 };
 
 /**
@@ -48,8 +48,6 @@ export type Space = {
   id: SpaceId;
   name: string;
   role: string;
-  /** Emplacement de la petite étiquette du nom, en % de l'image entière */
-  label: { left: number; top: number };
   /** Sur téléphone, le défilement « s'aimante » ici (en % de la largeur de l'image) */
   snap: number;
 };
@@ -59,21 +57,18 @@ export const spaces: Space[] = [
     id: "bureau",
     name: "Le bureau",
     role: "le travail",
-    label: { left: 4, top: 15 },
     snap: 0,
   },
   {
     id: "salon",
     name: "Le salon",
     role: "la personnalité",
-    label: { left: 36, top: 7 },
     snap: 31,
   },
   {
     id: "kitchenette",
     name: "La kitchenette « Ce qui mijote »",
     role: "ce que je cherche, mes projets en cours, et un mot des visiteurs",
-    label: { left: 60, top: 2 },
     snap: 57,
   },
 ];
