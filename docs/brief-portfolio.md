@@ -1,4 +1,4 @@
-# Brief du site d'Alix Gruel (mis à jour le 2 décembre 2026)
+# Brief du site d'Alix Gruel (mis à jour le 5 décembre 2026)
 
 > Ce brief remplace la version du 16 novembre (ville illustrée à quatre quartiers). En cas de conflit avec le code existant ou avec `docs/wireframes.md`, **c'est ce brief qui fait foi**, avec `docs/contenu-studio.md` pour les textes et `docs/popups/` pour la structure des fenêtres.
 
@@ -27,9 +27,9 @@ En deux minutes, on comprend qui est Alix, ce qui l'intéresse et pourquoi on au
 
 | Espace | Objet | Au clic |
 |---|---|---|
-| Bureau | Mug « Orange Business · 2024-2026 » (sans logo) | Rien : il situe d'un coup d'œil |
-| Bureau | Double écran | Écran 1 : l'alternance, les événements, les chiffres 450+ et 50+, des étiquettes. Écran 2 : les 2 recommandations en carrousel |
-| Bureau | Caméra sur trépied | L'écran de la caméra joue les vidéos publiques ; trois boutons changent de vidéo |
+| Bureau | Mug vert « Orange Business · 2024-2026 » (sans logo) | Rien : il situe d'un coup d'œil |
+| Bureau | Ordinateur portable | Deux onglets sur l'écran du portable : « Mes missions » (l'alternance, les événements, les chiffres 450+ et 50+, des étiquettes) et « Recommandations » (les 2 recommandations en carrousel) |
+| Bureau | Appareil photo pro sur trépied | L'écran de l'appareil joue les vidéos publiques ; trois boutons changent de vidéo |
 | Bureau | Manuscrit et lampe | La vision de l'IA en deux phrases, puis le mémoire : le sujet et les 3 réponses |
 | Bureau | Casier connecté | Keeply'on : le casier ouvert fait défiler 5 diapos du pitch, avec le rôle d'Alix et ce qu'elle en retient |
 | Bureau | Diplômes encadrés | Diplômes et langues |
@@ -53,28 +53,43 @@ Les textes exacts de chaque objet sont dans **`docs/contenu-studio.md`**. La str
 - La fenêtre **sort de l'objet cliqué et s'ouvre au centre**, avec une marge tout autour : **elle ne touche jamais les bords de l'écran**. Le studio reste visible, assombri derrière.
 - En haut : l'illustration de l'objet, le titre, le bouton Fermer. Au milieu : **le visuel d'abord, peu de texte**. En bas : « ← Objet précédent » et « Objet suivant → ».
 - **Interdit : tout ce qui fait « trop IA »,** en particulier les rangées de cartes identiques. On préfère des mises en scène d'objets (écrans, casier, étiquettes, post-it, aimants…).
-- Le modèle visuel définitif des fenêtres (couleurs, décor) sera dessiné par Alix dans Canva, à partir de la fenêtre du double écran. En attendant, utiliser des fenêtres sobres.
+- Le modèle visuel définitif des fenêtres (couleurs, décor) sera dessiné par Alix dans Canva, à partir de la fenêtre de l'ordinateur portable. En attendant, utiliser des fenêtres sobres.
 - Les textes restent du vrai texte HTML (lisible, accessible), jamais des images.
 
-## Les images du studio
+## Les images du studio (direction artistique validée le 5 décembre)
 
-- Le studio est fabriqué dans **Spline** (rendu doux, façon pâte à modeler : formes arrondies, matières mates, lumière chaude), mais **le site affiche des images PNG**, pas de 3D en direct.
-- Une petite animation par espace (boule à facettes, vapeur…), coupée si `prefers-reduced-motion`.
-- Le léger mouvement de caméra viendra en version 2.
-- **En attendant les images :** des blocs gris de remplacement, avec les objets en zones cliquables étiquetées.
+- **Direction artistique : une maison de poupée miniature en bois peint et feutrine fine.** Structure et meubles en bois peint à la main ; tissus, plantes et personnages en feutrine fine et détaillée ; lumière chaude. Alix est représentée en petite poupée qui lit sur le canapé.
+- **Deux images finales, de même taille (1448 × 890) et parfaitement superposables :**
+  - `public/studio/studio-jour.png` : la version de jour, affichée par défaut ;
+  - `public/studio/studio-soiree.png` : la version « boule cliquée » (pénombre violette, reflets de la boule à facettes, film projeté sur la toile, lampes allumées).
+- **Au clic sur la boule à facettes,** l'image de soirée apparaît en fondu (environ 0,5 s) par-dessus celle de jour ; un second clic (ou « Rallumer la lumière ») revient au jour. Sans fondu si `prefers-reduced-motion`.
+- Les images viennent d'un générateur d'images (pas de Spline ni de 3D). Les anciens plans « 3 PNG qui se raccordent » sont remplacés par **une seule image** pour tout le studio.
+- Le studio reste **un seul long diorama**, vu en coupe et en 3/4. **Sur ordinateur**, l'image est affichée en entier, avec ses proportions. **Sur téléphone**, elle occupe la hauteur disponible et on la fait **défiler horizontalement** (léger aimant sur le bureau, le salon et la kitchenette, petit indice « glissez » au premier passage).
+- L'angle de vue est porté par l'image : on ne déforme jamais ses proportions.
+- Les noms des espaces sont de **petites étiquettes discrètes** posées dans le décor.
+- **Zones cliquables :** positionnées en pourcentage de l'image (gauche, haut, largeur, hauteur), dans `content/studio.ts`. Point de départ (à ajuster à l'œil) :
 
-## Le rendu final du studio (précisions du 2 décembre)
+| Objet | gauche | haut | largeur | hauteur |
+|---|---|---|---|---|
+| Casier (armoire bleu nuit) | 7,5 % | 33,5 % | 7,7 % | 37 % |
+| Tableau de liège | 15,7 % | 33,5 % | 6,9 % | 11,7 % |
+| Diplômes encadrés | 23,5 % | 29,4 % | 9 % | 13,8 % |
+| Manuscrit et lampe | 15,7 % | 45,8 % | 5,8 % | 11,2 % |
+| Ordinateur portable | 20,6 % | 47,2 % | 5,5 % | 8,4 % |
+| Imprimante | 25,7 % | 46,6 % | 3,7 % | 5,3 % |
+| Appareil photo sur trépied | 29,4 % | 45,5 % | 5,2 % | 20,8 % |
+| Boule à facettes | 31,8 % | 23 % | 3,8 % | 6,4 % |
+| Toile de projection (+ vidéoprojecteur) | 35,6 % | 18,5 % | 16,9 % | 20,2 % |
+| Meuble à vinyles | 34,2 % | 38,8 % | 18,6 % | 23,6 % |
+| Table basse | 41,4 % | 59 % | 15,5 % | 12,4 % |
+| Frigo | 58,8 % | 23,6 % | 8,5 % | 30,1 % |
+| Casserole « Ça mijote » | 69,6 % | 29,4 % | 3,7 % | 6,7 % |
+| Four | 70,4 % | 39,1 % | 5,4 % | 9 % |
+| Valise ouverte | 78 % | 48,1 % | 11,2 % | 16,5 % |
 
-- Le studio est **un seul long diorama continu**, vu en coupe comme une maison de poupée, avec un **léger angle de vue** (vue isométrique fixe, en 3/4, pas un plan à plat).
-- Le bureau, le salon et la kitchenette sont **trois parties d'une même pièce en enfilade**, séparées seulement par des cloisons dessinées.
-- L'image vient de Spline, en **3 PNG de même hauteur qui se raccordent parfaitement** : `bureau.png`, `salon.png`, `kitchenette.png`.
-- **Sur ordinateur :** les trois espaces se touchent, sans espace entre eux, et forment une seule bande continue, avec un rapport largeur/hauteur fixe.
-- **Sur téléphone :** les trois espaces ne s'empilent pas. Le studio reste une seule bande continue, **à la hauteur de l'écran disponible**, et on la fait **défiler horizontalement avec le doigt**, comme un travelling le long du diorama (référence : le portfolio de Sarah Fatmi). Le défilement est fluide, avec un **léger aimant** sur chaque espace. Un petit indice visuel invite à glisser au premier passage. L'inventaire et la barre de contact restent utilisables.
-- **L'angle de vue est porté par l'image :** on ne déforme jamais ses proportions.
-- Les noms des espaces sont de **petites étiquettes discrètes posées dans le décor**, pas des titres au-dessus des images.
-- Chaque objet cliquable est une zone positionnée **en pourcentage de l'image de son espace** (gauche, haut, largeur, hauteur). Les coordonnées sont dans `content/studio.ts`, pour les ajuster sur les objets dessinés.
-- Une fois les images en place, les zones cliquables deviennent **invisibles** par-dessus les objets, avec un léger contour et une étiquette **au survol et au focus clavier**. Un réglage permet de les afficher ou de les masquer.
-- **Gardé pour plus tard :** un effet de parallaxe sur quelques objets de premier plan pendant le défilement, coupé si `prefers-reduced-motion`. La structure est prête (liste `foreground` dans `content/studio.ts`), mais l'effet n'est pas activé en version 1.
+  Le mug vert (environ 27,5 % / 51 %) n'est pas cliquable. La contact reste dans la barre de contact (machine à écrire), hors de l'image.
+- Les zones sont **invisibles** par-dessus les objets, avec un léger contour et une étiquette **au survol et au focus clavier**. Un réglage permet de les afficher pour les ajuster.
+- **Gardé pour plus tard :** l'effet de parallaxe et le léger mouvement de caméra.
 
 ## Identité
 
