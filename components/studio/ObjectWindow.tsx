@@ -3,11 +3,11 @@
 import { useEffect, useRef } from "react";
 import { contact, objects, ui } from "@/content/studio";
 import {
-  CameraWindow,
+  AppareilPhotoWindow,
   CasierWindow,
   ContactWindow,
   DiplomesWindow,
-  DoubleEcranWindow,
+  OrdinateurWindow,
   ImprimanteWindow,
   LiegeWindow,
   ManuscritWindow,
@@ -22,11 +22,19 @@ import {
 import { CasseroleWindow, FourWindow, FrigoWindow } from "@/components/studio/KitchenWindows";
 
 /** Le contenu de la fenêtre de chaque objet */
-function WindowBody({ id, onClose, onContact }: { id: string; onClose: () => void; onContact: () => void }) {
+function WindowBody({
+  id,
+  onLightsOn,
+  onContact,
+}: {
+  id: string;
+  onLightsOn: () => void;
+  onContact: () => void;
+}) {
   switch (id) {
     // Bureau
-    case "double-ecran": return <DoubleEcranWindow />;
-    case "camera": return <CameraWindow />;
+    case "double-ecran": return <OrdinateurWindow />;
+    case "camera": return <AppareilPhotoWindow />;
     case "manuscrit": return <ManuscritWindow />;
     case "casier": return <CasierWindow />;
     case "diplomes": return <DiplomesWindow />;
@@ -34,7 +42,7 @@ function WindowBody({ id, onClose, onContact }: { id: string; onClose: () => voi
     case "imprimante": return <ImprimanteWindow />;
     // Salon
     case "vinyles": return <VinylesWindow />;
-    case "boule": return <BouleWindow onLightsOn={onClose} />;
+    case "boule": return <BouleWindow onLightsOn={onLightsOn} />;
     case "projecteur": return <ProjecteurWindow />;
     case "valise": return <ValiseWindow />;
     case "table": return <TableWindow />;
@@ -57,11 +65,14 @@ export default function ObjectWindow({
   openId,
   onChange,
   onClose,
+  onLightsOn,
 }: {
   /** "contact" pour la machine à écrire, l'id d'un objet, ou null si fermée */
   openId: string | null;
   onChange: (id: string) => void;
   onClose: () => void;
+  /** « Rallumer la lumière » : le studio repasse en version de jour */
+  onLightsOn: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -80,7 +91,7 @@ export default function ObjectWindow({
 
   const name = isContact ? contact.objectName : object?.name;
   const title = isContact ? contact.title : object?.title;
-  // La boule à facettes n'est pas une fenêtre classique : une petite carte sombre, la lumière baisse
+  // La boule à facettes n'est pas une fenêtre classique : une petite carte sombre, le studio passe en soirée
   const isDisco = openId === "boule";
   function closeWindow() {
     dialogRef.current?.close();
@@ -125,7 +136,14 @@ export default function ObjectWindow({
 
           {/* Au milieu : le contenu, qui défile si besoin. La clé remet tout à zéro à chaque objet. */}
           <div key={openId} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-1">
-            <WindowBody id={openId} onClose={closeWindow} onContact={() => onChange("contact")} />
+            <WindowBody
+              id={openId}
+              onLightsOn={() => {
+                onLightsOn();
+                closeWindow();
+              }}
+              onContact={() => onChange("contact")}
+            />
           </div>
 
           {/* En bas : objet précédent / suivant */}

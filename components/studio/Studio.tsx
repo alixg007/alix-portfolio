@@ -9,9 +9,26 @@ import ObjectWindow from "@/components/studio/ObjectWindow";
 /**
  * La page d'accueil : on arrive directement dans le studio.
  * `openId` retient la fenêtre ouverte (un objet, "contact", ou aucune).
+ * `evening` : la boule à facettes a été cliquée, le studio passe en version « soirée ».
  */
 export default function Studio() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [evening, setEvening] = useState(false);
+
+  /** Ouvre une fenêtre ; la boule à facettes fait aussi passer le studio en soirée */
+  function openObject(id: string) {
+    if (id === "boule") setEvening(true);
+    setOpenId(id);
+  }
+
+  /** Clic dans le studio : un second clic sur la boule rallume la lumière */
+  function openFromStudio(id: string) {
+    if (id === "boule" && evening) {
+      setEvening(false);
+      return;
+    }
+    openObject(id);
+  }
 
   return (
     <div className="min-h-svh bg-[#e9e7e1] text-w-ink">
@@ -30,12 +47,12 @@ export default function Studio() {
           </header>
 
           <div className="min-h-[300px] flex-1 lg:mt-8">
-            <Scene onOpen={setOpenId} />
+            <Scene onOpen={openFromStudio} evening={evening} />
           </div>
         </div>
       </main>
 
-      <Inventory openId={openId} onOpen={setOpenId} />
+      <Inventory openId={openId} onOpen={openObject} />
 
       {/* La barre de contact, toujours visible : la machine à écrire */}
       <div className="fixed inset-x-0 bottom-0 z-30 h-[var(--bar-h)] border-t-[1.5px] border-w-ink bg-white pb-[env(safe-area-inset-bottom)]">
@@ -57,14 +74,12 @@ export default function Studio() {
         </div>
       </div>
 
-      {/* Boule à facettes : la lumière baisse et des reflets tournent sur les murs */}
-      {openId === "boule" && (
-        <div aria-hidden="true" className="disco-room pointer-events-none fixed inset-0 z-40">
-          <div className="disco-lights absolute inset-[-50%]" />
-        </div>
-      )}
-
-      <ObjectWindow openId={openId} onChange={setOpenId} onClose={() => setOpenId(null)} />
+      <ObjectWindow
+        openId={openId}
+        onChange={openObject}
+        onClose={() => setOpenId(null)}
+        onLightsOn={() => setEvening(false)}
+      />
     </div>
   );
 }

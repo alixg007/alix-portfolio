@@ -182,19 +182,35 @@ body {
   --inv-h: 56px;
 }
 
-/* Bloc gris de remplacement, en attendant les images de Spline */
+/* Bloc gris de remplacement (encore utilisé pour les objets sans image, ex. la machine à écrire) */
 .studio-ph {
   background: repeating-linear-gradient(45deg, #cfcfca 0 10px, #d9d9d4 10px 20px);
 }
 
-/* Le diorama : trois images de même hauteur côte à côte, sans espace entre elles.
-   Chaque espace garde exactement les proportions de son image (--w / --h). */
-.studio-space {
+/* Le diorama : une seule image, qui garde exactement ses proportions (--w / --h) */
+.studio-strip { display: flex; }
+.studio-image {
   flex: none;
   height: 100%;
   aspect-ratio: var(--w) / var(--h);
 }
-/* Téléphone : la bande défile à l'horizontale, avec un léger aimant sur chaque espace */
+/* L'image de soirée, posée exactement sur celle de jour : fondu d'environ 0,5 s */
+.evening-layer {
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+.evening-layer.is-on { opacity: 1; }
+/* Repères invisibles sur lesquels le défilement s'aimante (téléphone) */
+.snap-point {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  pointer-events: none;
+}
+/* Téléphone : l'image prend la hauteur disponible et défile à l'horizontale,
+   avec un léger aimant sur chaque espace */
 @media (max-width: 1023px) {
   .studio-strip {
     overflow-x: auto;
@@ -202,18 +218,18 @@ body {
     scroll-snap-type: x proximity;
     overscroll-behavior-x: contain;
   }
-  .studio-space { scroll-snap-align: start; }
+  .snap-point { scroll-snap-align: start; }
 }
-/* Ordinateur : la bande prend la largeur de la page, chaque espace au prorata de son image */
+/* Ordinateur : l'image en entier, à la largeur de la page (sans dépasser la hauteur de l'écran) */
 @media (min-width: 1024px) {
-  .studio-space {
+  .studio-strip { justify-content: center; }
+  .studio-image {
     height: auto;
-    flex: var(--w) 1 0;
-    min-width: 0;
+    width: min(100%, calc((100svh - var(--bar-h) - var(--inv-h) - 48px) * var(--w) / var(--h)));
   }
 }
 
-/* Les trois espaces apparaissent l'un après l'autre, rapidement */
+/* Le studio apparaît en douceur à l'arrivée */
 @keyframes space-in {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
@@ -373,17 +389,6 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.25), 0 18px 40px rgba(0, 0, 0, 0.6);
 }
 .studio-dialog.is-disco::backdrop { background: transparent; }
-.disco-room { background: rgb(10 8 24 / 0.82); overflow: hidden; }
-.disco-lights {
-  background:
-    radial-gradient(circle at 20% 30%, rgb(255 220 150 / 0.35) 0 6px, transparent 8px),
-    radial-gradient(circle at 70% 20%, rgb(180 200 255 / 0.35) 0 5px, transparent 7px),
-    radial-gradient(circle at 40% 70%, rgb(255 170 220 / 0.35) 0 7px, transparent 9px),
-    radial-gradient(circle at 80% 60%, rgb(255 255 255 / 0.3) 0 4px, transparent 6px),
-    radial-gradient(circle at 55% 45%, rgb(255 230 160 / 0.3) 0 5px, transparent 7px);
-  background-size: 180px 180px;
-  animation: disco-spin 14s linear infinite;
-}
 @keyframes disco-spin { to { transform: rotate(360deg); } }
 
 /* Petits décors des fenêtres */
@@ -462,7 +467,6 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   .rec-dot,
   .print-out,
   .swipe-nudge,
-  .disco-lights,
   .vinyl.is-spinning,
   .steam,
   .layer-in,
@@ -470,4 +474,5 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   .table-item:hover { translate: none; }
   .parallax { transform: none; }
   .studio-strip { scroll-behavior: auto; }
+  .evening-layer { transition: none; }
 }
