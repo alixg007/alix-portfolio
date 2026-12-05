@@ -55,12 +55,17 @@ a{color:#1d1d1f}a:hover{color:#c8372d}
 
       <!-- Le dessus du meuble : six figurines, de gauche à droite -->
       <div style="position:relative;height:96px">
-        <span aria-hidden="true" style="position:absolute;left:46px;top:6px;font-size:16px;color:#c8372d">♪</span>
-        <sc-for list="{{ figs }}" as="f" hint-placeholder-count="6">
+        <span aria-hidden="true" style="position:absolute;left:62px;top:6px;font-size:16px;color:#c8372d">♪</span>
+        <sc-for list="{{ figs }}" as="f" hint-placeholder-count="3">
           <button type="button" class="{{ f.cls }}" style="{{ f.pos }}" onClick="{{ f.pick }}" aria-label="{{ f.aria }}">
             <span class="head"></span><span class="body"></span><span class="base"></span><span>{{ f.name }}</span>
           </button>
         </sc-for>
+        <!-- Vinyle « Let It Be » sorti de sa pochette, posé debout (pochette sans photo, titre écrit à la main) -->
+        <button type="button" onClick="{{ pickVinyl }}" aria-label="Vinyle Let It Be des Beatles" style="position:absolute;left:150px;bottom:0;width:96px;height:88px;background:none;border:none;padding:0;cursor:pointer">
+          <span style="position:absolute;left:0;bottom:4px;width:62px;height:62px;background:#1d1d1f;border-radius:3px;display:flex;align-items:center;justify-content:center;font:italic 600 9px Inter,sans-serif;color:#f4efe6;transform:rotate(-4deg);{{ vinylRing }}">Let It Be</span>
+          <span style="position:absolute;left:34px;bottom:8px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#c8372d 0 9px,#1d1d1f 10px 16px,#333 17px 20px,#1d1d1f 21px)"></span>
+        </button>
       </div>
 
       <!-- Le meuble, avec la platine intégrée dans la niche de gauche -->
@@ -103,33 +108,32 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { sel: 0, playing: false }; }
   renderVals() {
     // g = groupe : MJ (et son duo avec Paul), les Beatles, Fleetwood Mac
+    // Trois figurines + le vinyle « Let It Be » (index 3)
     const F = [
-      { name: "Michael", aria: "Michael Jackson", g: "mj" },
-      { name: "Paul",    aria: "Paul McCartney",  g: "beatles" },
-      { name: "John",    aria: "John Lennon",     g: "beatles" },
-      { name: "George",  aria: "George Harrison", g: "beatles" },
-      { name: "Ringo",   aria: "Ringo Starr",     g: "beatles" },
-      { name: "Fleetwood Mac", aria: "Fleetwood Mac", g: "fm" }
+      { name: "Michael", aria: "Michael Jackson, costume rouge de Thriller", g: "duo", x: 4 },
+      { name: "Paul", aria: "Paul McCartney, costume bleu de Sgt. Pepper", g: "duo", x: 62 },
+      { name: "Stevie", aria: "Stevie Nicks, tenue bohème", g: "stevie", x: 270 }
     ];
     const G = {
-      mj:      { name: "Michael Jackson & Paul McCartney · notre duo préféré", fav: "The Girl Is Mine", on: [0, 1] },
-      beatles: { name: "The Beatles · mon préféré", fav: "And Your Bird Can Sing", on: [1, 2, 3, 4] },
-      fm:      { name: "Fleetwood Mac · mon préféré", fav: "Future Games", on: [5] }
+      duo:    { name: "Michael Jackson & Paul McCartney · notre duo préféré", fav: "The Girl Is Mine", on: [0, 1] },
+      beatles:{ name: "The Beatles · Let It Be · mon préféré", fav: "Get Back", on: [3] },
+      stevie: { name: "Fleetwood Mac · Stevie Nicks · mon préféré", fav: "Seven Wonders", on: [2] }
     };
-    const step = 56, x0 = 2;
     const sel = this.state.sel, playing = this.state.playing;
-    const grp = sel >= 0 ? G[F[sel].g] : null;
+    const grp = sel === 3 ? G.beatles : (sel >= 0 ? G[F[sel].g] : null);
     const figs = F.map((f, k) => ({
       name: f.name, aria: f.aria,
       cls: "fig" + (grp && grp.on.indexOf(k) >= 0 ? " on" : ""),
-      pos: "left:" + (x0 + k * step) + "px",
+      pos: "left:" + f.x + "px",
       pick: () => this.setState({ sel: k === sel ? -1 : k })
     }));
     return {
       figs,
       hasSel: !!grp, noSel: !grp,
       selName: grp ? grp.name : "", selFav: grp ? grp.fav : "",
-      arrow: sel >= 0 ? "left:" + (x0 + sel * step + 19) + "px" : "",
+      arrow: sel === 3 ? "left:190px" : (sel >= 0 ? "left:" + (F[sel].x + 19) + "px" : ""),
+      pickVinyl: () => this.setState({ sel: sel === 3 ? -1 : 3 }),
+      vinylRing: sel === 3 ? "outline:3px solid #c8372d;outline-offset:2px" : "",
       playing,
       discClass: playing ? "spin" : "",
       armStyle: playing ? "transform:rotate(30deg)" : "transform:rotate(0deg)",
