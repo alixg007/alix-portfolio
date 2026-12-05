@@ -31,8 +31,8 @@ export default function Studio() {
   }
 
   return (
-    <div className="studio-page min-h-svh text-w-ink">
-      {/* Le fond de la page prolonge le plateau en bois du diorama ; en soirée, il passe au violet en fondu */}
+    <div className="studio-page min-h-svh overflow-clip text-w-ink">
+      {/* Le fond de la page : studio photo crème ; en soirée, il passe au violet nuit en fondu */}
       <div aria-hidden="true" className="page-bg pointer-events-none fixed inset-0 -z-10">
         <div className={`page-bg-evening absolute inset-0 ${evening ? "is-on" : ""}`} />
       </div>
@@ -45,7 +45,11 @@ export default function Studio() {
       >
         <div className="flex h-full flex-col lg:block lg:h-auto">
           {/* La présentation, visible tout de suite */}
-          <header className="shrink-0 px-4 pb-3 pt-4 text-[#fbf3e6] lg:mx-10 lg:max-w-2xl lg:p-0">
+          <header
+            className={`shrink-0 px-4 pb-3 pt-4 transition-colors duration-500 motion-reduce:transition-none lg:mx-10 lg:max-w-2xl lg:p-0 ${
+              evening ? "text-[#fbf3e6] [text-shadow:0_1px_3px_rgb(26_18_40/0.8)]" : "text-[#1d1d1f]"
+            }`}
+          >
             <h1 className="text-xl font-bold leading-tight lg:text-3xl">{presentation.hello}</h1>
             <p className="mt-1.5 text-sm leading-snug lg:mt-2 lg:text-base lg:leading-relaxed">{presentation.text}</p>
             <p className="mt-2.5 text-sm font-semibold lg:mt-4 lg:text-base">{presentation.invitation}</p>

@@ -19,6 +19,7 @@ import studioSoiree from "@/public/studio/studio-soiree.png";
  * `evening` : la version « soirée » apparaît en fondu par-dessus celle de jour.
  */
 export default function Scene({ onOpen, evening }: { onOpen: (id: string) => void; evening: boolean }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const hintSeen = useSyncExternalStore(subscribeHint, getHintSeen, () => true);
 
@@ -26,12 +27,42 @@ export default function Scene({ onOpen, evening }: { onOpen: (id: string) => voi
     const strip = stripRef.current;
     if (!strip) return;
     if (strip.scrollLeft > 24 && !hintSeen) markHintSeen();
+    // Le halo de la soirée suit la boule à facettes pendant le défilement horizontal (téléphone)
+    wrapperRef.current?.style.setProperty("--sx", `${strip.scrollLeft}px`);
     // Parallaxe (pour plus tard) : on transmet la position du défilement aux objets de premier plan
     if (foreground.length > 0) strip.style.setProperty("--scroll-x", String(strip.scrollLeft));
   }
 
   return (
-    <div className="relative h-full lg:h-auto">
+    <div ref={wrapperRef} className="relative h-full lg:h-auto">
+      {/* Soirée : halo rose et violet + confettis de lumière, derrière le diorama, autour de la boule */}
+      <div
+        aria-hidden="true"
+        className={`disco-glow ${evening ? "is-on" : ""}`}
+        style={
+          { "--w": studioImage.width, "--h": studioImage.height, "--bx": BOULE.x, "--by": BOULE.y } as CSSProperties
+        }
+      >
+        <div className="disco-anchor">
+          <div className="disco-halo" />
+          <div className="disco-confetti">
+            {CONFETTI.map((dot, i) => (
+              <span
+                key={i}
+                style={{
+                  left: `${dot.x}%`,
+                  top: `${dot.y}%`,
+                  width: dot.size,
+                  height: dot.size,
+                  background: dot.color,
+                  boxShadow: `0 0 ${dot.size}px ${dot.color}`,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
       <div
         ref={stripRef}
         onScroll={handleScroll}
@@ -132,6 +163,25 @@ export default function Scene({ onOpen, evening }: { onOpen: (id: string) => voi
     </div>
   );
 }
+
+/* Le centre de la boule à facettes, en % de l'image (calculé depuis sa zone cliquable) */
+const bouleZone = objects.find((object) => object.id === "boule")!.zone;
+const BOULE = { x: bouleZone.left + bouleZone.width / 2, y: bouleZone.top + bouleZone.height / 2 };
+
+/* Les confettis de lumière : toujours les mêmes positions (pas de hasard, pour éviter les décalages au chargement).
+   Positions en % d'un grand carré centré sur la boule, sur des cercles de plus en plus larges. */
+const CONFETTI_COLORS = ["#ff7ad9", "#8fd3ff", "#ffd27a"];
+const CONFETTI = Array.from({ length: 54 }, (_, i) => {
+  const angle = i * 2.39996; // angle d'or : une répartition régulière, sans motif visible
+  const radius = 6 + ((i * 37) % 40); // de 6 % à 46 % du carré
+  return {
+    // Arrondi : le serveur et le navigateur calculent exactement la même valeur
+    x: Math.round((50 + radius * Math.cos(angle)) * 100) / 100,
+    y: Math.round((50 + radius * Math.sin(angle)) * 100) / 100,
+    size: 5 + (i % 4) * 2,
+    color: CONFETTI_COLORS[i % 3],
+  };
+});
 
 function zoneStyle(zone: Zone): CSSProperties {
   return { left: `${zone.left}%`, top: `${zone.top}%`, width: `${zone.width}%`, height: `${zone.height}%` };

@@ -194,22 +194,64 @@ body {
   height: 100%;
   aspect-ratio: var(--w) / var(--h);
 }
-/* Le fond de la page : une texture de bois répétée (jour), qui passe en version soirée en fondu */
-html:has(.studio-page) { background: #6c4128; }
+/* Le fond de la page : un fond de studio photo crème (jour), qui passe en violet nuit en fondu (soirée) */
+html:has(.studio-page) { background: #e6dfd3; }
 body:has(.studio-page) { background: transparent; }
-.page-bg { background: #6c4128 url("/studio/fond-bois-jour.jpg") repeat; }
+.page-bg { background: radial-gradient(ellipse at 50% 55%, #f7f2ea 0%, #e6dfd3 100%); }
 .page-bg-evening {
-  background: #231835 url("/studio/fond-bois-soiree.jpg") repeat;
+  background: radial-gradient(ellipse at 50% 55%, #3a2350 0%, #1a1228 100%);
   opacity: 0;
   transition: opacity 500ms ease;
 }
 .page-bg-evening.is-on { opacity: 1; }
 
-/* Un fondu très léger (3 %) en haut et en bas seulement, là où il n'y a que le plateau en bois :
-   les murs et le socle du diorama ne sont jamais effacés */
-.studio-image {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+/* Le diorama détouré : une ombre douce sous lui */
+.studio-image { filter: drop-shadow(0 16px 22px rgba(60, 40, 20, 0.25)); }
+
+/* Soirée : halo et confettis de lumière derrière le diorama, centrés sur la boule à facettes.
+   Ils ne gênent jamais les clics (pointer-events: none) et restent sous l'image (z-index négatif). */
+.disco-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.disco-glow.is-on { opacity: 1; }
+/* Le point d'ancrage : la boule à facettes (en % de l'image, en tenant compte du défilement sur téléphone) */
+.disco-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: calc(var(--bx) * 1%);
+  top: calc(var(--by) * 1%);
+}
+@media (max-width: 1023px) {
+  .disco-glow { container-type: size; }
+  .disco-anchor { left: calc(100cqh * var(--w) / var(--h) * var(--bx) / 100 - var(--sx, 0px)); }
+}
+.disco-halo {
+  position: absolute;
+  width: 110vmin;
+  height: 110vmin;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 122 217 / 0.4) 0%, rgb(170 110 255 / 0.22) 35%, transparent 68%);
+  filter: blur(24px);
+}
+.disco-confetti {
+  position: absolute;
+  width: 200vmax;
+  height: 200vmax;
+  translate: -50% -50%;
+  animation: disco-spin 40s linear infinite;
+}
+.disco-confetti span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1.5px);
+  opacity: 0.85;
 }
 
 /* L'image de soirée, posée exactement sur celle de jour : fondu d'environ 0,5 s */
@@ -475,5 +517,7 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   .parallax { transform: none; }
   .studio-strip { scroll-behavior: auto; }
   .evening-layer,
-  .page-bg-evening { transition: none; }
+  .page-bg-evening,
+  .disco-glow { transition: none; }
+  .disco-confetti { animation: none; }
 }
