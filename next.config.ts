@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   images: {
     // Les images du studio sont converties en AVIF (ou WebP) : bien plus légères que le PNG d'origine
     formats: ["image/avif", "image/webp"],
+    // Qualité 90 pour le studio : l'image reste nette (75 = réglage par défaut des autres images)
+    qualities: [75, 90],
   },
   turbopack: {
     rules: {

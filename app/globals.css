@@ -194,6 +194,29 @@ body {
   height: 100%;
   aspect-ratio: var(--w) / var(--h);
 }
+/* Le fond de la page : il prolonge le plateau en bois (jour), puis passe au violet en soirée */
+html:has(.studio-page) { background: #6c4128; }
+body:has(.studio-page) { background: transparent; }
+.page-bg { background: linear-gradient(to bottom, #6c4128, #915937); }
+.page-bg-evening {
+  background: linear-gradient(to bottom, #231835, #331a35);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.page-bg-evening.is-on { opacity: 1; }
+
+/* Les bords de l'image se fondent dans le fond (dégradé sur environ 5 % de chaque bord) */
+.studio-image {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+
 /* L'image de soirée, posée exactement sur celle de jour : fondu d'environ 0,5 s */
 .evening-layer {
   opacity: 0;
@@ -220,12 +243,11 @@ body {
   }
   .snap-point { scroll-snap-align: start; }
 }
-/* Ordinateur : l'image en entier, à la largeur de la page (sans dépasser la hauteur de l'écran) */
+/* Ordinateur : l'image prend toute la largeur (moins la marge) ; si elle est plus haute que l'écran, la page défile */
 @media (min-width: 1024px) {
-  .studio-strip { justify-content: center; }
   .studio-image {
     height: auto;
-    width: min(100%, calc((100svh - var(--bar-h) - var(--inv-h) - 48px) * var(--w) / var(--h)));
+    width: 100%;
   }
 }
 
@@ -457,5 +479,6 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   .table-item:hover { translate: none; }
   .parallax { transform: none; }
   .studio-strip { scroll-behavior: auto; }
-  .evening-layer { transition: none; }
+  .evening-layer,
+  .page-bg-evening { transition: none; }
 }

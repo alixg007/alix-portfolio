@@ -40,7 +40,7 @@ export default function Scene({ onOpen, evening }: { onOpen: (id: string) => voi
         className={`studio-strip no-scrollbar h-full lg:h-auto ${studioSettings.showZones ? "zones-shown" : ""}`}
       >
         <div
-          className="studio-image space-reveal relative overflow-hidden lg:rounded-2xl"
+          className="studio-image space-reveal relative overflow-hidden"
           style={{ "--w": studioImage.width, "--h": studioImage.height } as CSSProperties}
         >
           {/* L'image de jour : chargée en priorité, avec un aperçu flou en attendant */}
@@ -50,6 +50,7 @@ export default function Scene({ onOpen, evening }: { onOpen: (id: string) => voi
             fill
             preload
             placeholder="blur"
+            quality={90}
             sizes="(min-width: 1024px) 100vw, 170vh"
             className="object-contain"
           />
@@ -59,6 +60,7 @@ export default function Scene({ onOpen, evening }: { onOpen: (id: string) => voi
             alt=""
             aria-hidden="true"
             fill
+            quality={90}
             sizes="(min-width: 1024px) 100vw, 170vh"
             className={`evening-layer object-contain ${evening ? "is-on" : ""}`}
           />
