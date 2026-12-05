@@ -35,7 +35,7 @@ En deux minutes, on comprend qui est Alix, ce qui l'intéresse et pourquoi on au
 | Bureau | Diplômes encadrés | Diplômes et langues |
 | Bureau | Tableau de liège | Compétences et outils en post-it, inspirations en liens |
 | Bureau | Imprimante | Le CV sort de l'imprimante, téléchargeable en PDF |
-| Salon | Meuble à vinyles | Six figurines (Michael, Paul, John, George, Ringo, Fleetwood Mac) : au clic, le morceau préféré. La platine lance la playlist Spotify |
+| Salon | Meuble à vinyles | Trois figurines (Michael Jackson, Paul McCartney, Stevie Nicks) et le vinyle « Let It Be » : au clic, le morceau préféré. La platine lance la playlist Spotify |
 | Salon | Boule à facettes | L'humeur du moment : le salon passe en mode sombre, 3 titres s'affichent |
 | Salon | Vidéoprojecteur | Les 14 films préférés, un à la fois sur l'écran |
 | Salon | Valise | Les voyages : Vietnam, Amsterdam, montagne, randonnée, avec photos |

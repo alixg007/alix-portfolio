@@ -109,12 +109,15 @@ Bouton : Télécharger le CV (PDF), fichier `docs/assets/cv/CV_Alix_Gruel_site.p
 ## Le salon
 
 ### Meuble à vinyles : « Musique »
-Un meuble avec la platine dans une niche de gauche et des vinyles rangés à droite. Sur le dessus, six figurines, de gauche à droite : **Michael, Paul, John, George, Ringo, Fleetwood Mac** (une petite note ♪ entre Michael et Paul).
+Un meuble avec la platine et des vinyles rangés. Sur le dessus, de gauche à droite : **trois figurines** et **un vinyle** sorti de sa pochette.
+- **Michael Jackson** (veste et pantalon rouges de Thriller) et **Paul McCartney** (costume bleu à galons dorés de Sgt. Pepper), côte à côte, avec une petite note ♪ entre eux ;
+- **le vinyle « Let It Be »** des Beatles, posé debout, sur une pochette toute simple avec seulement le titre écrit à la main (aucune photo de la vraie pochette) ;
+- **Stevie Nicks** (Fleetwood Mac) en tenue bohème : longue jupe blanche à volants, blouse en dentelle, ceinture verte nouée.
 
-Au clic sur une figurine, une bulle :
-- **Michael** (s'allume avec Paul) : « Michael Jackson & Paul McCartney · notre duo préféré » : *The Girl Is Mine*
-- **Paul, John, George ou Ringo** (les quatre s'allument) : « The Beatles · mon préféré » : *And Your Bird Can Sing*
-- **Fleetwood Mac** : « Fleetwood Mac · mon préféré » : *Future Games*
+Au clic, une bulle :
+- **Michael ou Paul** (les deux s'allument) : « Michael Jackson & Paul McCartney · notre duo préféré » : *The Girl Is Mine*
+- **Le vinyle** : « The Beatles · Let It Be · mon préféré » : *Get Back*
+- **Stevie Nicks** : « Fleetwood Mac · Stevie Nicks · mon préféré » : *Seven Wonders*
 - Chaque bulle : « ▶ L'écouter sur Spotify » **[liens des titres à récupérer]**
 
 Le bouton rouge de la platine lance la playlist : le disque tourne (pas d'animation si prefers-reduced-motion), puis le lecteur Spotify officiel s'affiche en **format compact**.
