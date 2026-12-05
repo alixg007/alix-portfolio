@@ -41,7 +41,7 @@ export default function Studio() {
           le studio prend toute la hauteur qui reste et défile à l'horizontale. */}
       <main
         id="contenu"
-        className="flex h-[calc(100svh-var(--bar-h)-var(--inv-h))] flex-col lg:block lg:h-auto lg:pb-[calc(var(--bar-h)+var(--inv-h)+24px)] lg:pt-10"
+        className="flex h-[calc(100svh-var(--bar-h)-var(--inv-h))] flex-col lg:block lg:h-auto lg:pb-[calc(var(--bar-h)+var(--inv-h))] lg:pt-10"
       >
         <div className="flex h-full flex-col lg:block lg:h-auto">
           {/* La présentation, visible tout de suite */}
@@ -51,7 +51,8 @@ export default function Studio() {
             <p className="mt-2.5 text-sm font-semibold lg:mt-4 lg:text-base">{presentation.invitation}</p>
           </header>
 
-          {/* Ordinateur : le studio prend toute la largeur, avec une petite marge de chaque côté */}
+          {/* Ordinateur : le studio prend toute la largeur, avec une petite marge de chaque côté.
+              En bas de page, un espace égal aux deux barres fixes laisse voir tout le socle. */}
           <div className="min-h-[300px] flex-1 lg:mt-8 lg:px-[clamp(24px,3vw,64px)]">
             <Scene onOpen={openFromStudio} evening={evening} />
           </div>
@@ -61,7 +62,7 @@ export default function Studio() {
       <Inventory openId={openId} onOpen={openObject} />
 
       {/* La barre de contact, toujours visible : la machine à écrire */}
-      <div className="fixed inset-x-0 bottom-0 z-30 h-[var(--bar-h)] border-t-[1.5px] border-w-ink bg-white pb-[env(safe-area-inset-bottom)]">
+      <div className="fixed inset-x-0 bottom-0 z-30 h-[var(--bar-h)] border-t-[1.5px] border-w-ink pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           <div
             aria-hidden="true"

@@ -194,27 +194,22 @@ body {
   height: 100%;
   aspect-ratio: var(--w) / var(--h);
 }
-/* Le fond de la page : il prolonge le plateau en bois (jour), puis passe au violet en soirée */
+/* Le fond de la page : une texture de bois répétée (jour), qui passe en version soirée en fondu */
 html:has(.studio-page) { background: #6c4128; }
 body:has(.studio-page) { background: transparent; }
-.page-bg { background: linear-gradient(to bottom, #6c4128, #915937); }
+.page-bg { background: #6c4128 url("/studio/fond-bois-jour.jpg") repeat; }
 .page-bg-evening {
-  background: linear-gradient(to bottom, #231835, #331a35);
+  background: #231835 url("/studio/fond-bois-soiree.jpg") repeat;
   opacity: 0;
   transition: opacity 500ms ease;
 }
 .page-bg-evening.is-on { opacity: 1; }
 
-/* Les bords de l'image se fondent dans le fond (dégradé sur environ 5 % de chaque bord) */
+/* Un fondu très léger (3 %) en haut et en bas seulement, là où il n'y a que le plateau en bois :
+   les murs et le socle du diorama ne sont jamais effacés */
 .studio-image {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
-    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
-    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
 }
 
 /* L'image de soirée, posée exactement sur celle de jour : fondu d'environ 0,5 s */
