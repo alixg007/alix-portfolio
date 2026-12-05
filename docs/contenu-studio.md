@@ -31,11 +31,12 @@ Mise en page : la dernière phrase est seule sur sa ligne, un peu séparée du r
 
 ## Le bureau
 
-### Mug « Orange Business · 2024-2026 » (sans logo)
+### Mug vert « Orange Business · 2024-2026 » (sans logo)
 Pas de clic : il situe d'un coup d'œil.
 
-### Double écran : « Une alternance chez Orange »
-**Écran 1 (mes_missions.txt)**
+### Ordinateur portable : « Une alternance chez Orange »
+L'écran du portable a deux onglets : « Mes missions » et « Recommandations ».
+**Onglet « Mes missions »**
 > Deux ans d'alternance en communication chez Orange. J'étais autonome sur la communication interne, les contenus, les vidéos et les événements de la région Auvergne Rhône-Alpes, mon équipe étant à Marseille.
 >
 > J'ai couvert beaucoup d'événements en photo et en vidéo. Ce que j'y préférais : les coulisses, les métiers de l'ombre et le contact humain.
@@ -43,12 +44,12 @@ Pas de clic : il situe d'un coup d'œil.
 Chiffres : **450+** personnes en convention · **50+** managers en séminaire
 Étiquettes : Communication interne · Contenus · Vidéo · Événements clients · Séminaires · Site intranet RSE
 
-**Écran 2 : recommandations (carrousel, flèches ‹ ›)**
+**Onglet « Recommandations » (carrousel, flèches ‹ ›)**
 1. « Sérieuse, rigoureuse et investie, elle s'est distinguée par sa capacité d'adaptation, son sens du collectif et ses qualités relationnelles. » (Sophie H., ma tutrice)
 2. « Elle a su mettre à profit sa connaissance des différents médias pour rédiger des contenus ou proposer des vidéos de qualité. » (Frédérique M.)
 
-### Caméra sur trépied : « Vidéos et évènements »
-L'écran de la caméra joue les vidéos publiques (viseur avec REC et timecode). Trois boutons changent de vidéo :
+### Appareil photo pro sur trépied : « Vidéos et évènements »
+L'écran de l'appareil joue les vidéos publiques (viseur avec REC et timecode). Trois boutons changent de vidéo :
 - Club DRH · Ce que veulent les jeunes : **[À COMPLÉTER : lien]**
 - Interviews : **[À COMPLÉTER : liens]**
 - Aftermovies : **[À COMPLÉTER : liens]**
