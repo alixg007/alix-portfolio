@@ -195,9 +195,42 @@ body {
   aspect-ratio: var(--w) / var(--h);
 }
 /* Le fond de la page : un fond de studio photo crème (jour), qui passe en violet nuit en fondu (soirée) */
-html:has(.studio-page) { background: #e6dfd3; }
+html:has(.studio-page) { background: #f1c27d; }
 body:has(.studio-page) { background: transparent; }
-.page-bg { background: radial-gradient(ellipse at 50% 55%, #f7f2ea 0%, #e6dfd3 100%); }
+/* Jour : un après-midi ensoleillé, du haut à gauche (abricot) vers le bas à droite (pêche) */
+.page-bg { background: linear-gradient(135deg, #f9d9b0 0%, #f1c27d 50%, #e9a877 100%); }
+/* Les rayons de soleil : de grands faisceaux dorés très doux qui partent du coin en haut à gauche */
+.sun-ray {
+  position: absolute;
+  left: -6vmax;
+  top: -6vmax;
+  width: 200vmax;
+  transform-origin: 0 50%;
+  /* Blanc doré, environ 25 % d'opacité en moyenne (40 % au cœur du faisceau, qui « respire ») */
+  background: linear-gradient(to bottom, transparent, rgb(255 248 228 / 0.4) 50%, transparent);
+  filter: blur(14px);
+  animation: sun-breathe 8s ease-in-out infinite alternate;
+}
+@keyframes sun-breathe {
+  from { opacity: 0.45; }
+  to { opacity: 0.9; }
+}
+/* Les poussières dorées en suspension : elles montent lentement en se balançant */
+.sun-dust {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff3d6;
+  box-shadow: 0 0 6px #fff3d6;
+  filter: blur(0.8px);
+  animation: dust-rise var(--d, 16s) ease-in-out infinite;
+}
+@keyframes dust-rise {
+  0% { translate: 0 0; opacity: 0; }
+  15% { opacity: 0.9; }
+  50% { translate: 12px -40px; }
+  85% { opacity: 0.9; }
+  100% { translate: -6px -80px; opacity: 0; }
+}
 .page-bg-evening {
   background: radial-gradient(ellipse at 50% 55%, #3a2350 0%, #1a1228 100%);
   opacity: 0;
@@ -519,5 +552,7 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   .evening-layer,
   .page-bg-evening,
   .disco-glow { transition: none; }
-  .disco-confetti { animation: none; }
+  .disco-confetti,
+  .sun-ray { animation: none; }
+  .sun-dust { animation: none; opacity: 0.8; }
 }
