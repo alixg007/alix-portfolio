@@ -9,36 +9,65 @@ import ObjectWindow from "@/components/studio/ObjectWindow";
 /**
  * La page d'accueil : on arrive directement dans le studio.
  * `openId` retient la fenêtre ouverte (un objet, "contact", ou aucune).
+ * `evening` : la boule à facettes a été cliquée, le studio passe en version « soirée ».
  */
 export default function Studio() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [evening, setEvening] = useState(false);
+
+  /** Ouvre une fenêtre ; la boule à facettes fait aussi passer le studio en soirée */
+  function openObject(id: string) {
+    if (id === "boule") setEvening(true);
+    setOpenId(id);
+  }
+
+  /** Clic dans le studio : un second clic sur la boule rallume la lumière */
+  function openFromStudio(id: string) {
+    if (id === "boule" && evening) {
+      setEvening(false);
+      return;
+    }
+    openObject(id);
+  }
 
   return (
-    <div className="min-h-svh bg-[#e9e7e1] text-w-ink">
+    <div className="studio-page min-h-svh overflow-clip text-w-ink">
+      {/* Le fond de la page : une feuille de papier crème (jour) ;
+          en soirée, le décor violet nuit passe par-dessus en fondu */}
+      <div aria-hidden="true" className="page-bg">
+        <div className={`page-bg-evening absolute inset-0 ${evening ? "is-on" : ""}`} />
+      </div>
+
       {/* Téléphone : la page tient dans l'écran (au-dessus de l'inventaire et de la barre de contact) ;
           le studio prend toute la hauteur qui reste et défile à l'horizontale. */}
       <main
         id="contenu"
-        className="flex h-[calc(100svh-var(--bar-h)-var(--inv-h))] flex-col lg:block lg:h-auto lg:px-10 lg:pb-[calc(var(--bar-h)+var(--inv-h)+24px)] lg:pt-10"
+        className="flex h-[calc(100svh-var(--bar-h)-var(--inv-h))] flex-col lg:block lg:h-auto lg:pb-[calc(var(--bar-h)+var(--inv-h))] lg:pt-10"
       >
         <div className="flex h-full flex-col lg:block lg:h-auto">
           {/* La présentation, visible tout de suite */}
-          <header className="shrink-0 px-4 pb-3 pt-4 lg:max-w-2xl lg:p-0">
+          <header
+            className={`shrink-0 px-4 pb-3 pt-4 transition-colors duration-500 motion-reduce:transition-none lg:mx-10 lg:max-w-2xl lg:p-0 ${
+              evening ? "text-[#fbf3e6] [text-shadow:0_1px_3px_rgb(26_18_40/0.8)]" : "text-[#1d1d1f]"
+            }`}
+          >
             <h1 className="text-xl font-bold leading-tight lg:text-3xl">{presentation.hello}</h1>
             <p className="mt-1.5 text-sm leading-snug lg:mt-2 lg:text-base lg:leading-relaxed">{presentation.text}</p>
             <p className="mt-2.5 text-sm font-semibold lg:mt-4 lg:text-base">{presentation.invitation}</p>
           </header>
 
-          <div className="min-h-[300px] flex-1 lg:mt-8">
-            <Scene onOpen={setOpenId} />
+          {/* Ordinateur : le studio prend toute la largeur, avec une petite marge de chaque côté.
+              En bas de page, un espace égal aux deux barres fixes laisse voir tout le socle. */}
+          <div className="min-h-[300px] flex-1 lg:mt-8 lg:px-[clamp(24px,3vw,64px)]">
+            <Scene onOpen={openFromStudio} evening={evening} />
           </div>
         </div>
       </main>
 
-      <Inventory openId={openId} onOpen={setOpenId} />
+      <Inventory openId={openId} onOpen={openObject} />
 
       {/* La barre de contact, toujours visible : la machine à écrire */}
-      <div className="fixed inset-x-0 bottom-0 z-30 h-[var(--bar-h)] border-t-[1.5px] border-w-ink bg-white pb-[env(safe-area-inset-bottom)]">
+      <div className="fixed inset-x-0 bottom-0 z-30 h-[var(--bar-h)] border-t-[1.5px] border-w-ink pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           <div
             aria-hidden="true"
@@ -57,14 +86,12 @@ export default function Studio() {
         </div>
       </div>
 
-      {/* Boule à facettes : la lumière baisse et des reflets tournent sur les murs */}
-      {openId === "boule" && (
-        <div aria-hidden="true" className="disco-room pointer-events-none fixed inset-0 z-40">
-          <div className="disco-lights absolute inset-[-50%]" />
-        </div>
-      )}
-
-      <ObjectWindow openId={openId} onChange={setOpenId} onClose={() => setOpenId(null)} />
+      <ObjectWindow
+        openId={openId}
+        onChange={openObject}
+        onClose={() => setOpenId(null)}
+        onLightsOn={() => setEvening(false)}
+      />
     </div>
   );
 }

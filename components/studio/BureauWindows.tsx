@@ -1,17 +1,17 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import {
-  camera,
+  appareilPhoto,
   casier,
   contact,
   cv,
   diplomes,
-  doubleEcran,
   imprimante,
   liege,
   manuscrit,
+  ordinateur,
 } from "@/content/studio";
 
 /**
@@ -19,94 +19,131 @@ import {
  * Chaque fenêtre met en scène son objet : écrans, viseur, papier, casier, post-it…
  */
 
-/* ───────── Double écran ───────── */
+/* ───────── Ordinateur portable ───────── */
 
-function Screen({ children }: { children: ReactNode }) {
+export function OrdinateurWindow() {
+  const [tab, setTab] = useState<"missions" | "recommendations">("missions");
+  const [index, setIndex] = useState(0);
+  const total = ordinateur.recommendations.length;
+  const recommendation = ordinateur.recommendations[index];
+  const tabs = [
+    { id: "missions", label: ordinateur.tabs.missions },
+    { id: "recommendations", label: ordinateur.tabs.recommendations },
+  ] as const;
+
+  /* Flèches gauche / droite pour passer d'un onglet à l'autre au clavier */
+  function handleTabKey(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const nextTab = tab === "missions" ? "recommendations" : "missions";
+    setTab(nextTab);
+    document.getElementById(`onglet-${nextTab}`)?.focus();
+  }
+
   return (
-    <div className="w-full rounded-xl bg-[#2b2b2d] p-2">
-      <div className="flex flex-col gap-2 rounded-[5px] bg-[#f6f4ee] p-3">{children}</div>
+    <div className="flex flex-col items-center">
+      {/* L'écran du portable */}
+      <div className="flex w-full flex-col rounded-[14px_14px_4px_4px] bg-[#2b2b2d] p-2">
+        <div role="tablist" aria-label="Ordinateur portable" className="flex gap-1">
+          {tabs.map((item) => {
+            const selected = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                id={`onglet-${item.id}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`panneau-${item.id}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setTab(item.id)}
+                onKeyDown={handleTabKey}
+                className={`min-h-11 flex-1 rounded-t-lg text-xs font-semibold ${
+                  selected ? "bg-[#f6f4ee] text-w-ink" : "bg-[#4a4a4d] text-[#ddd] hover:bg-[#5a5a5e]"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          id={`panneau-${tab}`}
+          role="tabpanel"
+          aria-labelledby={`onglet-${tab}`}
+          className="flex flex-col gap-2.5 rounded-b-[5px] bg-[#f6f4ee] px-3 py-3.5"
+        >
+          {tab === "missions" ? (
+            <>
+              {ordinateur.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="text-[13px] leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+              <dl className="flex items-end gap-5">
+                {ordinateur.figures.map((figure) => (
+                  <div key={figure.value} className="flex flex-col-reverse">
+                    <dt className="mt-0.5 text-[11px] text-[#555]">{figure.label}</dt>
+                    <dd className="text-[32px] font-bold leading-none">{figure.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="flex flex-wrap gap-1.5">
+                {ordinateur.tags.map((tag) => (
+                  <li key={tag} className="chip">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono text-[10px] uppercase text-w-muted">
+                  {ordinateur.recommendationsLabel} {index + 1} / {total}
+                </p>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    aria-label="Recommandation précédente"
+                    onClick={() => setIndex((index - 1 + total) % total)}
+                    className="round-btn"
+                  >
+                    <span aria-hidden="true">‹</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Recommandation suivante"
+                    onClick={() => setIndex((index + 1) % total)}
+                    className="round-btn"
+                  >
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </div>
+              </div>
+              <figure aria-live="polite" className="flex min-h-28 flex-col gap-2">
+                <blockquote className="text-[15px] leading-normal">« {recommendation.quote} »</blockquote>
+                <figcaption className="text-xs text-[#555]">{recommendation.author}</figcaption>
+              </figure>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* La base du portable, avec son encoche */}
+      <div aria-hidden="true" className="relative h-3.5 w-[108%] rounded-b-[14px] bg-[#3a3a3d]">
+        <span className="absolute left-1/2 top-0 h-[5px] w-[60px] -translate-x-1/2 rounded-b-md bg-[#555]" />
+      </div>
     </div>
   );
 }
 
-export function DoubleEcranWindow() {
+/* ───────── Appareil photo sur trépied ───────── */
+
+export function AppareilPhotoWindow() {
   const [index, setIndex] = useState(0);
-  const total = doubleEcran.recommendations.length;
-  const recommendation = doubleEcran.recommendations[index];
-
-  return (
-    <div className="flex flex-col items-center gap-1.5">
-      <Screen>
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="size-[7px] rounded-full bg-[#c8372d]" />
-          <span className="size-[7px] rounded-full bg-[#d9a441]" />
-          <span className="size-[7px] rounded-full bg-[#6a9a6e]" />
-          <span className="ml-1.5 font-mono text-[10px] text-w-muted">{doubleEcran.fileName}</span>
-        </div>
-        {doubleEcran.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="text-[13px] leading-relaxed">
-            {paragraph}
-          </p>
-        ))}
-        <dl className="flex items-end gap-5">
-          {doubleEcran.figures.map((figure) => (
-            <div key={figure.value} className="flex flex-col-reverse">
-              <dt className="mt-0.5 text-[11px] text-[#555]">{figure.label}</dt>
-              <dd className="text-3xl font-bold leading-none">{figure.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <ul className="flex flex-wrap gap-1.5">
-          {doubleEcran.tags.map((tag) => (
-            <li key={tag} className="chip">
-              {tag}
-            </li>
-          ))}
-        </ul>
-      </Screen>
-
-      <Screen>
-        <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[10px] uppercase text-w-muted">
-            {doubleEcran.recommendationsLabel} · {index + 1} / {total}
-          </p>
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              aria-label="Recommandation précédente"
-              onClick={() => setIndex((index - 1 + total) % total)}
-              className="round-btn"
-            >
-              <span aria-hidden="true">‹</span>
-            </button>
-            <button
-              type="button"
-              aria-label="Recommandation suivante"
-              onClick={() => setIndex((index + 1) % total)}
-              className="round-btn"
-            >
-              <span aria-hidden="true">›</span>
-            </button>
-          </div>
-        </div>
-        <figure aria-live="polite" className="flex min-h-28 flex-col gap-1.5">
-          <blockquote className="text-sm leading-relaxed">« {recommendation.quote} »</blockquote>
-          <figcaption className="text-xs text-[#555]">{recommendation.author}</figcaption>
-        </figure>
-      </Screen>
-
-      {/* Le pied des écrans */}
-      <div aria-hidden="true" className="h-2.5 w-28 rounded-b-md bg-[#2b2b2d]" />
-      <div aria-hidden="true" className="h-2 w-44 rounded-md bg-[#2b2b2d]" />
-    </div>
-  );
-}
-
-/* ───────── Caméra sur trépied ───────── */
-
-export function CameraWindow() {
-  const [index, setIndex] = useState(0);
-  const video = camera.videos[index];
+  const video = appareilPhoto.videos[index];
 
   return (
     <div className="flex flex-col items-center">
@@ -140,9 +177,9 @@ export function CameraWindow() {
           </div>
         </div>
 
-        {/* Les boutons de la caméra changent de vidéo */}
+        {/* Les boutons de l'appareil photo changent de vidéo */}
         <div className="mt-2.5 flex gap-1.5" role="group" aria-label="Choisir une vidéo">
-          {camera.videos.map((item, i) => (
+          {appareilPhoto.videos.map((item, i) => (
             <button
               key={item.label}
               type="button"

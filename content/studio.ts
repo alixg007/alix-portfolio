@@ -13,20 +13,33 @@ export const presentation = {
   invitation: "Faites comme chez vous, cliquez partout.",
 };
 
-/* ───────── Le studio : un seul diorama en trois images ───────── */
+/* ───────── Le studio : une seule image pour tout le diorama ───────── */
 
 /**
  * Réglage des zones cliquables :
- * - true : les zones sont visibles (contour en pointillés + étiquette). Pratique tant que les images
- *   ne sont pas là, ou pour régler les coordonnées sur les objets dessinés ;
- * - false : les zones sont invisibles par-dessus les objets ; un contour et l'étiquette
- *   apparaissent seulement au survol de la souris et au focus clavier.
+ * - true : les zones sont visibles (contour en pointillés). Pratique pour vérifier
+ *   qu'elles tombent bien sur les objets dessinés ;
+ * - false : les zones sont invisibles par-dessus les objets ; un contour
+ *   apparaît seulement au survol de la souris et au focus clavier.
  */
 export const studioSettings = {
-  showZones: true,
+  showZones: false,
 };
 
-/** Une zone en % de l'image de son espace : gauche, haut, largeur, hauteur (de 0 à 100) */
+/**
+ * L'image du studio entier (bureau, salon, kitchenette), exportée de Spline.
+ * Les deux versions ont exactement la même taille et se superposent :
+ * - jour : affichée par défaut ;
+ * - soirée : apparaît en fondu quand on clique sur la boule à facettes.
+ * Les fichiers sont dans public/studio/ (importés dans components/studio/Scene.tsx).
+ */
+export const studioImage = {
+  width: 1448,
+  height: 890,
+  alt: "Le studio d'Alix vu en coupe, comme une maison de poupée. À gauche, le bureau : un casier bleu, un tableau de liège, des diplômes encadrés, un bureau avec une lampe, un ordinateur portable, une imprimante, un mug vert et un appareil photo sur trépied. Au centre, le salon : une boule à facettes, une toile de projection, un meuble à vinyles jaune, une table basse et un canapé où Alix lit un livre. À droite, la kitchenette : un frigo, une cuisinière avec une casserole sur le feu, un four allumé, des placards verts, et une valise ouverte près d'un miroir.",
+};
+
+/** Une zone en % de l'image entière : gauche, haut, largeur, hauteur (de 0 à 100) */
 export type Zone = { left: number; top: number; width: number; height: number };
 
 export type SpaceId = "bureau" | "salon" | "kitchenette";
@@ -35,14 +48,8 @@ export type Space = {
   id: SpaceId;
   name: string;
   role: string;
-  /**
-   * L'image exportée de Spline. Tant que `src` vaut null, un bloc gris la remplace.
-   * Les trois images ont la même hauteur : indiquer ici leurs vraies dimensions en pixels,
-   * le site garde alors exactement leurs proportions.
-   */
-  image: { src: string | null; width: number; height: number };
-  /** Emplacement de la petite étiquette du nom, en % de l'image */
-  label: { left: number; top: number };
+  /** Sur téléphone, le défilement « s'aimante » ici (en % de la largeur de l'image) */
+  snap: number;
 };
 
 export const spaces: Space[] = [
@@ -50,22 +57,19 @@ export const spaces: Space[] = [
     id: "bureau",
     name: "Le bureau",
     role: "le travail",
-    image: { src: null, width: 1200, height: 1000 }, // plus tard : "/studio/bureau.png"
-    label: { left: 34, top: 4 },
+    snap: 0,
   },
   {
     id: "salon",
     name: "Le salon",
     role: "la personnalité",
-    image: { src: null, width: 1200, height: 1000 }, // plus tard : "/studio/salon.png"
-    label: { left: 4, top: 4 },
+    snap: 31,
   },
   {
     id: "kitchenette",
     name: "La kitchenette « Ce qui mijote »",
     role: "ce que je cherche, mes projets en cours, et un mot des visiteurs",
-    image: { src: null, width: 1200, height: 1000 }, // plus tard : "/studio/kitchenette.png"
-    label: { left: 4, top: 4 },
+    snap: 57,
   },
 ];
 
@@ -80,26 +84,26 @@ export type StudioObject = {
   short: string;
   /** Titre de la fenêtre */
   title: string;
-  /** Zone cliquable, en % de l'image de son espace : à ajuster sur l'objet dessiné */
+  /** Zone cliquable, en % de l'image entière (tableau de docs/brief-portfolio.md) */
   zone: Zone;
 };
 
 export const objects: StudioObject[] = [
-  { id: "double-ecran", space: "bureau", name: "Double écran", short: "Double écran", title: "Une alternance chez Orange", zone: { left: 28, top: 22, width: 30, height: 17 } },
-  { id: "camera", space: "bureau", name: "Caméra sur trépied", short: "Caméra", title: "Vidéos et évènements", zone: { left: 64, top: 48, width: 24, height: 24 } },
-  { id: "manuscrit", space: "bureau", name: "Manuscrit et lampe", short: "Manuscrit", title: "IA et communication interne", zone: { left: 5, top: 42, width: 25, height: 15 } },
-  { id: "casier", space: "bureau", name: "Casier connecté", short: "Casier", title: "Projet start-up de Master", zone: { left: 6, top: 62, width: 21, height: 31 } },
-  { id: "diplomes", space: "bureau", name: "Diplômes encadrés", short: "Diplômes", title: "Diplômes et Certifications", zone: { left: 5, top: 6, width: 23, height: 14 } },
-  { id: "liege", space: "bureau", name: "Tableau de liège", short: "Liège", title: "Compétences et inspirations", zone: { left: 62, top: 13, width: 30, height: 22 } },
-  { id: "imprimante", space: "bureau", name: "Imprimante", short: "Imprimante", title: "Version papier", zone: { left: 34, top: 77, width: 26, height: 15 } },
-  { id: "vinyles", space: "salon", name: "Meuble à vinyles", short: "Vinyles", title: "Musique", zone: { left: 5, top: 40, width: 30, height: 30 } },
-  { id: "boule", space: "salon", name: "Boule à facettes", short: "Boule", title: "Humeur du moment", zone: { left: 44, top: 5, width: 14, height: 16 } },
-  { id: "projecteur", space: "salon", name: "Vidéoprojecteur", short: "Projecteur", title: "Cinéma", zone: { left: 62, top: 28, width: 26, height: 15 } },
-  { id: "valise", space: "salon", name: "Valise", short: "Valise", title: "Voyages", zone: { left: 70, top: 62, width: 22, height: 26 } },
-  { id: "table", space: "salon", name: "Table du salon", short: "Table", title: "Hobbies", zone: { left: 36, top: 70, width: 30, height: 20 } },
-  { id: "casserole", space: "kitchenette", name: "Casserole", short: "Casserole", title: "Ça mijote", zone: { left: 8, top: 38, width: 24, height: 16 } },
-  { id: "four", space: "kitchenette", name: "Four", short: "Four", title: "Au four", zone: { left: 36, top: 58, width: 26, height: 30 } },
-  { id: "frigo", space: "kitchenette", name: "Frigo", short: "Frigo", title: "Laissez un aimant", zone: { left: 68, top: 12, width: 24, height: 62 } },
+  { id: "double-ecran", space: "bureau", name: "Ordinateur portable", short: "Ordinateur portable", title: "Une alternance chez Orange", zone: { left: 20.6, top: 47.2, width: 5.5, height: 8.4 } },
+  { id: "camera", space: "bureau", name: "Appareil photo sur trépied", short: "Appareil photo", title: "Vidéos et évènements", zone: { left: 29.4, top: 45.5, width: 5.2, height: 20.8 } },
+  { id: "manuscrit", space: "bureau", name: "Manuscrit et lampe", short: "Manuscrit", title: "IA et communication interne", zone: { left: 15.7, top: 45.8, width: 5.8, height: 11.2 } },
+  { id: "casier", space: "bureau", name: "Casier connecté", short: "Casier", title: "Projet start-up de Master", zone: { left: 7.5, top: 33.5, width: 7.7, height: 37 } },
+  { id: "diplomes", space: "bureau", name: "Diplômes encadrés", short: "Diplômes", title: "Diplômes et Certifications", zone: { left: 23.5, top: 29.4, width: 9, height: 13.8 } },
+  { id: "liege", space: "bureau", name: "Tableau de liège", short: "Liège", title: "Compétences et inspirations", zone: { left: 15.7, top: 33.5, width: 6.9, height: 11.7 } },
+  { id: "imprimante", space: "bureau", name: "Imprimante", short: "Imprimante", title: "Version papier", zone: { left: 25.7, top: 46.6, width: 3.7, height: 5.3 } },
+  { id: "vinyles", space: "salon", name: "Meuble à vinyles", short: "Vinyles", title: "Musique", zone: { left: 34.2, top: 38.8, width: 18.6, height: 23.6 } },
+  { id: "boule", space: "salon", name: "Boule à facettes", short: "Boule", title: "Humeur du moment", zone: { left: 31.8, top: 23, width: 3.8, height: 6.4 } },
+  { id: "projecteur", space: "salon", name: "Vidéoprojecteur", short: "Projecteur", title: "Cinéma", zone: { left: 35.6, top: 18.5, width: 16.9, height: 20.2 } },
+  { id: "valise", space: "salon", name: "Valise", short: "Valise", title: "Voyages", zone: { left: 78, top: 48.1, width: 11.2, height: 16.5 } },
+  { id: "table", space: "salon", name: "Table du salon", short: "Table", title: "Hobbies", zone: { left: 41.4, top: 59, width: 15.5, height: 12.4 } },
+  { id: "casserole", space: "kitchenette", name: "Casserole", short: "Casserole", title: "Ça mijote", zone: { left: 69.6, top: 29.4, width: 3.7, height: 6.7 } },
+  { id: "four", space: "kitchenette", name: "Four", short: "Four", title: "Au four", zone: { left: 70.4, top: 39.1, width: 5.4, height: 9 } },
+  { id: "frigo", space: "kitchenette", name: "Frigo", short: "Frigo", title: "Laissez un aimant", zone: { left: 58.8, top: 23.6, width: 8.5, height: 30.1 } },
 ];
 
 /**
@@ -107,20 +111,20 @@ export const objects: StudioObject[] = [
  * que le décor pendant le défilement (parallaxe), coupé si prefers-reduced-motion.
  * `depth` : 0 = ne bouge pas, 0.1 = léger décalage. Vide pour l'instant.
  */
-export const foreground: { space: SpaceId; src: string; zone: Zone; depth: number }[] = [];
+export const foreground: { src: string; zone: Zone; depth: number }[] = [];
 
 /** Le mug : pas de clic, il situe d'un coup d'œil */
 export const mug = {
   name: "Mug",
   label: "Orange Business · 2024-2026",
-  zone: { left: 36, top: 44, width: 22, height: 12 } as Zone,
+  zone: { left: 27.3, top: 50.5, width: 2.4, height: 4.2 } as Zone,
 };
 
 
 /* ───────── Le bureau : contenu des fenêtres ───────── */
 
-export const doubleEcran = {
-  fileName: "mes_missions.txt",
+export const ordinateur = {
+  tabs: { missions: "Mes missions", recommendations: "Recommandations" },
   paragraphs: [
     "Deux ans d'alternance en communication chez Orange. J'étais autonome sur la communication interne, les contenus, les vidéos et les événements de la région Auvergne Rhône-Alpes, mon équipe étant à Marseille.",
     "J'ai couvert beaucoup d'événements en photo et en vidéo. Ce que j'y préférais : les coulisses, les métiers de l'ombre et le contact humain.",
@@ -130,7 +134,7 @@ export const doubleEcran = {
     { value: "50+", label: "managers en séminaire" },
   ],
   tags: ["Communication interne", "Contenus", "Vidéo", "Événements clients", "Séminaires", "Site intranet RSE"],
-  recommendationsLabel: "recommandations",
+  recommendationsLabel: "recommandation",
   recommendations: [
     {
       quote:
@@ -145,7 +149,7 @@ export const doubleEcran = {
   ],
 };
 
-export const camera = {
+export const appareilPhoto = {
   // url: null tant que le lien n'est pas fourni
   videos: [
     { label: "Club DRH", full: "Club DRH · Ce que veulent les jeunes", url: null as string | null, missing: "[À COMPLÉTER : lien]" },

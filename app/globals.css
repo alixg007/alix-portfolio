@@ -182,19 +182,118 @@ body {
   --inv-h: 56px;
 }
 
-/* Bloc gris de remplacement, en attendant les images de Spline */
+/* Bloc gris de remplacement (encore utilisé pour les objets sans image, ex. la machine à écrire) */
 .studio-ph {
   background: repeating-linear-gradient(45deg, #cfcfca 0 10px, #d9d9d4 10px 20px);
 }
 
-/* Le diorama : trois images de même hauteur côte à côte, sans espace entre elles.
-   Chaque espace garde exactement les proportions de son image (--w / --h). */
-.studio-space {
+/* Le diorama : une seule image, qui garde exactement ses proportions (--w / --h) */
+.studio-strip { display: flex; }
+.studio-image {
   flex: none;
   height: 100%;
   aspect-ratio: var(--w) / var(--h);
 }
-/* Téléphone : la bande défile à l'horizontale, avec un léger aimant sur chaque espace */
+/* Le fond de la page : un fond de studio photo crème (jour), qui passe en violet nuit en fondu (soirée) */
+html:has(.studio-page) { background: #e6dcd0; }
+body:has(.studio-page) { background: transparent; }
+/* Jour : une feuille de papier crème, sur un calque fixe derrière tout le contenu
+   (pas de background-attachment: fixed, qui fonctionne mal sur iPhone) */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #e6dcd0 url("/studio/fond-papier-jour.jpg") center / cover no-repeat;
+}
+.page-bg-evening {
+  background: radial-gradient(ellipse at 50% 55%, #3a2350 0%, #1a1228 100%);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.page-bg-evening.is-on { opacity: 1; }
+
+/* L'ombre du diorama détouré : elle suit sa forme (drop-shadow, pas box-shadow), sans décalage horizontal.
+   Jour : trois ombres superposées, de la plus nette à la plus diffuse. Soirée : l'ombre douce d'origine. */
+.studio-image {
+  filter:
+    drop-shadow(0 2px 2px rgba(110, 70, 40, 0.3))
+    drop-shadow(0 10px 10px rgba(110, 70, 40, 0.16))
+    drop-shadow(0 26px 30px rgba(110, 70, 40, 0.12));
+}
+@media (max-width: 639px) {
+  .studio-image {
+    filter:
+      drop-shadow(0 1px 1px rgba(110, 70, 40, 0.3))
+      drop-shadow(0 5px 5px rgba(110, 70, 40, 0.16))
+      drop-shadow(0 13px 15px rgba(110, 70, 40, 0.12));
+  }
+}
+.studio-image.is-evening { filter: drop-shadow(0 16px 22px rgba(60, 40, 20, 0.25)); }
+
+/* Soirée : halo et confettis de lumière derrière le diorama, centrés sur la boule à facettes.
+   Ils ne gênent jamais les clics (pointer-events: none) et restent sous l'image (z-index négatif). */
+.disco-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.disco-glow.is-on { opacity: 1; }
+/* Le point d'ancrage : la boule à facettes (en % de l'image, en tenant compte du défilement sur téléphone) */
+.disco-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: calc(var(--bx) * 1%);
+  top: calc(var(--by) * 1%);
+}
+@media (max-width: 1023px) {
+  .disco-glow { container-type: size; }
+  .disco-anchor { left: calc(100cqh * var(--w) / var(--h) * var(--bx) / 100 - var(--sx, 0px)); }
+}
+.disco-halo {
+  position: absolute;
+  width: 110vmin;
+  height: 110vmin;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 122 217 / 0.4) 0%, rgb(170 110 255 / 0.22) 35%, transparent 68%);
+  filter: blur(24px);
+}
+.disco-confetti {
+  position: absolute;
+  width: 200vmax;
+  height: 200vmax;
+  translate: -50% -50%;
+  animation: disco-spin 40s linear infinite;
+}
+.disco-confetti span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1.5px);
+  opacity: 0.85;
+}
+
+/* L'image de soirée, posée exactement sur celle de jour : fondu d'environ 0,5 s */
+.evening-layer {
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+.evening-layer.is-on { opacity: 1; }
+/* Repères invisibles sur lesquels le défilement s'aimante (téléphone) */
+.snap-point {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  pointer-events: none;
+}
+/* Téléphone : l'image prend la hauteur disponible et défile à l'horizontale,
+   avec un léger aimant sur chaque espace */
 @media (max-width: 1023px) {
   .studio-strip {
     overflow-x: auto;
@@ -202,18 +301,17 @@ body {
     scroll-snap-type: x proximity;
     overscroll-behavior-x: contain;
   }
-  .studio-space { scroll-snap-align: start; }
+  .snap-point { scroll-snap-align: start; }
 }
-/* Ordinateur : la bande prend la largeur de la page, chaque espace au prorata de son image */
+/* Ordinateur : l'image prend toute la largeur (moins la marge) ; si elle est plus haute que l'écran, la page défile */
 @media (min-width: 1024px) {
-  .studio-space {
+  .studio-image {
     height: auto;
-    flex: var(--w) 1 0;
-    min-width: 0;
+    width: 100%;
   }
 }
 
-/* Les trois espaces apparaissent l'un après l'autre, rapidement */
+/* Le studio apparaît en douceur à l'arrivée */
 @keyframes space-in {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
@@ -223,8 +321,8 @@ body {
   animation-delay: calc(var(--i, 0) * 150ms);
 }
 
-/* Zones cliquables posées sur les objets dessinés.
-   Masquées : contour et étiquette au survol et au focus clavier seulement.
+/* Zones cliquables posées sur les objets dessinés (sans étiquette : le nom est lu par les lecteurs d'écran).
+   Masquées : contour au survol et au focus clavier seulement.
    Affichées (.zones-shown) : toujours visibles, en pointillés. */
 .studio-zone {
   position: absolute;
@@ -243,23 +341,6 @@ body {
   border-color: var(--color-w-ink);
   background: rgb(255 255 255 / 0.25);
 }
-.zone-label {
-  pointer-events: none;
-  white-space: nowrap;
-  border-radius: 8px;
-  border: 1.5px solid var(--color-w-ink);
-  background: #fff;
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-w-ink);
-  box-shadow: 2px 2px 0 var(--color-w-ink);
-  opacity: 0;
-  transition: opacity 150ms;
-}
-.studio-zone:hover .zone-label,
-.studio-zone:focus-visible .zone-label,
-.zones-shown .zone-label { opacity: 1; }
 .zones-shown .studio-zone {
   border-style: dashed;
   border-color: rgb(29 29 31 / 0.45);
@@ -373,17 +454,6 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.25), 0 18px 40px rgba(0, 0, 0, 0.6);
 }
 .studio-dialog.is-disco::backdrop { background: transparent; }
-.disco-room { background: rgb(10 8 24 / 0.82); overflow: hidden; }
-.disco-lights {
-  background:
-    radial-gradient(circle at 20% 30%, rgb(255 220 150 / 0.35) 0 6px, transparent 8px),
-    radial-gradient(circle at 70% 20%, rgb(180 200 255 / 0.35) 0 5px, transparent 7px),
-    radial-gradient(circle at 40% 70%, rgb(255 170 220 / 0.35) 0 7px, transparent 9px),
-    radial-gradient(circle at 80% 60%, rgb(255 255 255 / 0.3) 0 4px, transparent 6px),
-    radial-gradient(circle at 55% 45%, rgb(255 230 160 / 0.3) 0 5px, transparent 7px);
-  background-size: 180px 180px;
-  animation: disco-spin 14s linear infinite;
-}
 @keyframes disco-spin { to { transform: rotate(360deg); } }
 
 /* Petits décors des fenêtres */
@@ -462,7 +532,6 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   .rec-dot,
   .print-out,
   .swipe-nudge,
-  .disco-lights,
   .vinyl.is-spinning,
   .steam,
   .layer-in,
@@ -470,4 +539,8 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
   .table-item:hover { translate: none; }
   .parallax { transform: none; }
   .studio-strip { scroll-behavior: auto; }
+  .evening-layer,
+  .page-bg-evening,
+  .disco-glow { transition: none; }
+  .disco-confetti { animation: none; }
 }
