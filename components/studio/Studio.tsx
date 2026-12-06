@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { contact, presentation } from "@/content/studio";
 import Scene from "@/components/studio/Scene";
 import Inventory from "@/components/studio/Inventory";
@@ -32,32 +32,9 @@ export default function Studio() {
 
   return (
     <div className="studio-page min-h-svh overflow-clip text-w-ink">
-      {/* Le fond de la page : un après-midi ensoleillé (rayons et poussières dorées) ;
+      {/* Le fond de la page : une feuille de papier crème (jour) ;
           en soirée, le décor violet nuit passe par-dessus en fondu */}
-      <div aria-hidden="true" className="page-bg pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        {SUN_RAYS.map((ray, i) => (
-          <div
-            key={i}
-            className="sun-ray"
-            style={{ height: ray.height, rotate: `${ray.angle}deg`, animationDelay: `${ray.delay}s` }}
-          />
-        ))}
-        {SUN_DUST.map((dust, i) => (
-          <span
-            key={i}
-            className="sun-dust"
-            style={
-              {
-                left: `${dust.x}%`,
-                top: `${dust.y}%`,
-                width: dust.size,
-                height: dust.size,
-                animationDelay: `${dust.delay}s`,
-                "--d": `${dust.duration}s`,
-              } as CSSProperties
-            }
-          />
-        ))}
+      <div aria-hidden="true" className="page-bg">
         <div className={`page-bg-evening absolute inset-0 ${evening ? "is-on" : ""}`} />
       </div>
 
@@ -118,24 +95,3 @@ export default function Studio() {
     </div>
   );
 }
-
-/* Les rayons de soleil : angle (en degrés depuis le coin en haut à gauche), épaisseur, décalage de la « respiration » */
-const SUN_RAYS = [
-  { angle: 14, height: "9vmax", delay: 0 },
-  { angle: 27, height: "14vmax", delay: -3 },
-  { angle: 41, height: "8vmax", delay: -5.5 },
-  { angle: 55, height: "12vmax", delay: -1.5 },
-];
-
-/* Une vingtaine de poussières dorées, placées dans la diagonale des rayons (positions fixes, pas de hasard) */
-const SUN_DUST = Array.from({ length: 20 }, (_, i) => {
-  const along = 8 + ((i * 47) % 84); // de 8 % à 92 % le long de la diagonale
-  const offset = ((i * 29) % 30) - 15; // un peu de part et d'autre
-  return {
-    x: Math.min(96, Math.max(2, along + offset * 0.6)),
-    y: Math.min(94, Math.max(4, along * 0.75 - offset)),
-    size: 2 + (i % 4), // de 2 à 5 px
-    duration: 14 + (i % 5) * 3,
-    delay: -((i * 1.7) % 14),
-  };
-});

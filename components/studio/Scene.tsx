@@ -71,7 +71,7 @@ export default function Scene({ onOpen, evening }: { onOpen: (id: string) => voi
         className={`studio-strip no-scrollbar h-full lg:h-auto ${studioSettings.showZones ? "zones-shown" : ""}`}
       >
         <div
-          className="studio-image space-reveal relative overflow-hidden"
+          className={`studio-image space-reveal relative overflow-hidden ${evening ? "is-evening" : ""}`}
           style={{ "--w": studioImage.width, "--h": studioImage.height } as CSSProperties}
         >
           {/* L'image de jour : chargée en priorité, avec un aperçu flou en attendant */}
