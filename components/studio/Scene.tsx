@@ -18,7 +18,16 @@ import studioSoiree from "@/public/studio/studio-soiree.png";
  *
  * `evening` : la version « soirée » apparaît en fondu par-dessus celle de jour.
  */
-export default function Scene({ onOpen, evening }: { onOpen: (id: string) => void; evening: boolean }) {
+export default function Scene({
+  onOpen,
+  evening,
+  highlightId,
+}: {
+  onOpen: (id: string) => void;
+  evening: boolean;
+  /** Objet survolé dans l'inventaire : sa zone s'encadre comme au survol */
+  highlightId: string | null;
+}) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const hintSeen = useSyncExternalStore(subscribeHint, getHintSeen, () => true);
@@ -120,7 +129,7 @@ export default function Scene({ onOpen, evening }: { onOpen: (id: string) => voi
                       onClick={() => onOpen(object.id)}
                       aria-haspopup="dialog"
                       aria-label={object.name}
-                      className="studio-zone"
+                      className={`studio-zone ${highlightId === object.id ? "is-highlighted" : ""}`}
                     />
                   </li>
                 ))}

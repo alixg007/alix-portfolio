@@ -14,6 +14,8 @@ import ObjectWindow from "@/components/studio/ObjectWindow";
 export default function Studio() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [evening, setEvening] = useState(false);
+  // L'objet survolé (ou sélectionné au clavier) dans l'inventaire : il s'encadre dans le studio
+  const [highlightId, setHighlightId] = useState<string | null>(null);
 
   /** Ouvre une fenêtre ; la boule à facettes fait aussi passer le studio en soirée */
   function openObject(id: string) {
@@ -42,7 +44,7 @@ export default function Studio() {
           le studio prend toute la hauteur qui reste et défile à l'horizontale. */}
       <main
         id="contenu"
-        className="flex h-[calc(100svh-var(--bar-h)-var(--inv-h))] flex-col lg:block lg:h-auto lg:pb-[calc(var(--bar-h)+var(--inv-h))] lg:pt-10"
+        className="flex h-[calc(100svh-var(--bar-h)-var(--inv-h))] flex-col lg:block lg:h-auto lg:pb-[calc(var(--bar-h)+var(--inv-h))] lg:pr-[var(--inv-w)] lg:pt-10"
       >
         <div className="flex h-full flex-col lg:block lg:h-auto">
           {/* La présentation, visible tout de suite */}
@@ -56,18 +58,18 @@ export default function Studio() {
             <p className="mt-2.5 text-sm font-semibold lg:mt-4 lg:text-base">{presentation.invitation}</p>
           </header>
 
-          {/* Ordinateur : le studio prend toute la largeur, avec une petite marge de chaque côté.
+          {/* Ordinateur : le studio prend toute la largeur à gauche de l'inventaire, avec une petite marge de chaque côté.
               En bas de page, un espace égal aux deux barres fixes laisse voir tout le socle. */}
           <div className="min-h-[300px] flex-1 lg:mt-8 lg:px-[clamp(24px,3vw,64px)]">
-            <Scene onOpen={openFromStudio} evening={evening} />
+            <Scene onOpen={openFromStudio} evening={evening} highlightId={highlightId} />
           </div>
         </div>
       </main>
 
-      <Inventory openId={openId} onOpen={openObject} />
+      <Inventory openId={openId} onOpen={openObject} onHighlight={setHighlightId} />
 
       {/* La barre de contact, toujours visible : la machine à écrire */}
-      <div className="fixed inset-x-0 bottom-0 z-30 h-[var(--bar-h)] border-t-[1.5px] border-w-ink pb-[env(safe-area-inset-bottom)]">
+      <div className="fixed inset-x-0 bottom-0 z-30 h-[var(--bar-h)] border-t-[1.5px] lg:right-[var(--inv-w)] border-w-ink pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           <div
             aria-hidden="true"
