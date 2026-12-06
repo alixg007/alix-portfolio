@@ -183,11 +183,13 @@ body {
   /* Largeur de la colonne de l'inventaire (ordinateur seulement) */
   --inv-w: 0px;
 }
-/* Ordinateur : l'inventaire devient une colonne à droite, il n'y a plus de bande en bas */
+/* Ordinateur : l'inventaire devient une colonne à droite et « Discutons ! » monte en haut : plus rien en bas */
 @media (min-width: 1024px) {
   :root {
     --inv-h: 0px;
     --inv-w: 220px;
+    /* Ordinateur : « Discutons ! » est en haut, il n'y a plus de barre en bas */
+    --bar-h: 0px;
   }
 }
 

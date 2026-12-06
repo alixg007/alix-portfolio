@@ -44,12 +44,12 @@ export default function Studio() {
           le studio prend toute la hauteur qui reste et défile à l'horizontale. */}
       <main
         id="contenu"
-        className="flex h-[calc(100svh-var(--bar-h)-var(--inv-h))] flex-col lg:block lg:h-auto lg:pb-[calc(var(--bar-h)+var(--inv-h))] lg:pr-[var(--inv-w)] lg:pt-10"
+        className="flex h-[calc(100svh-var(--bar-h)-var(--inv-h))] flex-col lg:block lg:h-auto lg:pb-10 lg:pr-[var(--inv-w)] lg:pt-10"
       >
         <div className="flex h-full flex-col lg:block lg:h-auto">
           {/* La présentation, visible tout de suite */}
           <header
-            className={`shrink-0 px-4 pb-3 pt-4 transition-colors duration-500 motion-reduce:transition-none lg:mx-10 lg:max-w-2xl lg:p-0 ${
+            className={`shrink-0 px-4 pb-3 pt-4 transition-colors duration-500 motion-reduce:transition-none lg:ml-10 lg:mr-[320px] lg:max-w-2xl lg:p-0 ${
               evening ? "text-[#fbf3e6] [text-shadow:0_1px_3px_rgb(26_18_40/0.8)]" : "text-[#1d1d1f]"
             }`}
           >
@@ -68,9 +68,10 @@ export default function Studio() {
 
       <Inventory openId={openId} onOpen={openObject} onHighlight={setHighlightId} />
 
-      {/* La barre de contact, toujours visible : la machine à écrire */}
-      <div className="fixed inset-x-0 bottom-0 z-30 h-[var(--bar-h)] border-t-[1.5px] lg:right-[var(--inv-w)] border-w-ink pb-[env(safe-area-inset-bottom)]">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+      {/* La barre de contact, toujours visible : la machine à écrire.
+          Téléphone et tablette : en bas de l'écran. Ordinateur : en haut, entre la présentation et l'inventaire. */}
+      <div className="fixed inset-x-0 bottom-0 z-30 h-[var(--bar-h)] border-t-[1.5px] border-w-ink pb-[env(safe-area-inset-bottom)] lg:inset-x-auto lg:bottom-auto lg:right-[calc(var(--inv-w)+clamp(24px,3vw,64px))] lg:top-10 lg:h-auto lg:border-0 lg:p-0">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 lg:mx-0 lg:px-0">
           <div
             aria-hidden="true"
             className="studio-ph grid h-11 w-14 shrink-0 place-items-center rounded-lg px-1 text-center font-mono text-[8px] uppercase leading-tight text-w-muted"
@@ -81,7 +82,7 @@ export default function Studio() {
             type="button"
             aria-haspopup="dialog"
             onClick={() => setOpenId("contact")}
-            className="btn btn-dark flex-1 lg:max-w-xs"
+            className="btn btn-dark flex-1 lg:flex-none lg:px-8"
           >
             {contact.title}
           </button>
