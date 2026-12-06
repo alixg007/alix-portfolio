@@ -180,6 +180,17 @@ body {
   --bar-h: calc(64px + env(safe-area-inset-bottom));
   /* Hauteur de la bande de l'inventaire, juste au-dessus */
   --inv-h: 56px;
+  /* Largeur de la colonne de l'inventaire (ordinateur seulement) */
+  --inv-w: 0px;
+}
+/* Ordinateur : l'inventaire devient une colonne à droite et « Discutons ! » monte en haut : plus rien en bas */
+@media (min-width: 1024px) {
+  :root {
+    --inv-h: 0px;
+    --inv-w: 220px;
+    /* Ordinateur : « Discutons ! » est en haut, il n'y a plus de barre en bas */
+    --bar-h: 0px;
+  }
 }
 
 /* Bloc gris de remplacement (encore utilisé pour les objets sans image, ex. la machine à écrire) */
@@ -337,7 +348,8 @@ body:has(.studio-page) { background: transparent; }
   transition: border-color 150ms, background-color 150ms;
 }
 .studio-zone:hover,
-.studio-zone:focus-visible {
+.studio-zone:focus-visible,
+.studio-zone.is-highlighted {
   border-color: var(--color-w-ink);
   background: rgb(255 255 255 / 0.25);
 }
@@ -347,7 +359,8 @@ body:has(.studio-page) { background: transparent; }
   background: rgb(255 255 255 / 0.3);
 }
 .zones-shown .studio-zone:hover,
-.zones-shown .studio-zone:focus-visible { border-style: solid; border-color: var(--color-w-ink); }
+.zones-shown .studio-zone:focus-visible,
+.zones-shown .studio-zone.is-highlighted { border-style: solid; border-color: var(--color-w-ink); }
 /* Le mug n'est pas cliquable : son texte reste lisible pour les lecteurs d'écran */
 .mug-zone {
   position: absolute;
@@ -525,6 +538,15 @@ html:has(.studio-dialog[open]) { overflow: hidden; }
 .magnet-in { animation: magnet-in 250ms ease-out both; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+/* Ordinateur : la colonne de l'inventaire montre une fine barre de défilement si les objets ne tiennent pas tous */
+@media (min-width: 1024px) {
+  .inventory-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.35) transparent;
+  }
+  .inventory-list::-webkit-scrollbar { display: block; width: 6px; }
+  .inventory-list::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.35); border-radius: 3px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .space-reveal,
