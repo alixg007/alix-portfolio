@@ -1,7 +1,7 @@
 # Contenu du studio d'Alix (étape 1 du manuel)
 
 > Note de contenu à coller dans Claude Code avec le prompt B.
-> Version du 2 décembre 2026. Les maquettes de référence sont dans le canevas « Pop-ups du studio d'Alix ».
+> Version du 21 décembre 2026 (casserole et four échangés, poupée ajoutée). Les maquettes de référence sont dans le canevas « Pop-ups du studio d'Alix ».
 > Règles : le site vouvoie le visiteur ; rien de confidentiel sur Orange (ni logo, ni capture, ni données) ; le visuel passe avant le texte ; aucune lecture automatique de son.
 > **[À COMPLÉTER]** = emplacement prévu, contenu à venir. Le site doit fonctionner sans.
 
@@ -21,7 +21,7 @@ Mise en page : la dernière phrase est seule sur sa ligne, un peu séparée du r
 
 - **Le bureau** : le travail.
 - **Le salon** : la personnalité.
-- **La kitchenette « Ce qui mijote »** : ce que je cherche, mes projets en cours, et un mot des visiteurs.
+- **La kitchenette « Ce qui mijote »** : mes projets en cours (casserole), ce que je cherche (four), et un mot des visiteurs (frigo).
 - **Barre de contact** toujours visible.
 - **Inventaire** : une colonne sur le côté droit, avec les objets à faire défiler (flèches ▲ ▼). Sur ordinateur, le nom de l'objet apparaît au survol ; sur téléphone, il apparaît en titre de la fenêtre au clic.
 
@@ -157,6 +157,17 @@ Onglets : Vietnam · Amsterdam · Montagne · Randonnée. Chaque onglet change l
 - Photos : **[À COMPLÉTER]**
 - Ce que le Vietnam m'a apporté, en 1 ou 2 lignes : **[À COMPLÉTER]**
 
+### Poupée sur le canapé : « C'est moi, Alix » (proposition du 21 décembre, à valider)
+Ajoutée parce que les visiteurs cliquent d'instinct sur la poupée. Une fiche courte, pas de bulle.
+- Image : la poupée détourée de l'image du studio
+- Sous-titre : Communication & gestion de projet
+- Texte : « Diplômée d'un MBA en communication digitale, deux ans chez Orange et des goûts musicaux de 70 ans. J'aime observer, relier les idées et leur donner une forme qui donne envie de s'y attarder. »
+- En quatre mots : Créativité · Autonomie · Rigueur · Esprit d'initiative
+- En pratique : Lyon et alentours · CDI de préférence · Disponible **[À CONFIRMER]** · Permis B, véhiculée
+- Boutons : Discutons ! · Mon CV (PDF)
+
+À trancher avec Alix : si la présentation d'arrivée est raccourcie, le texte complet vit ici.
+
 ### Table du salon : « Hobbies »
 Une table en bois un peu en bazar, vue de haut : rien n'est aligné, tout a l'air vécu. Aucune bulle : les objets parlent d'eux-mêmes et bougent un peu au survol.
 - **Rummikub**
@@ -169,24 +180,25 @@ Une table en bois un peu en bazar, vue de haut : rien n'est aligné, tout a l'ai
 ## La kitchenette « Ce qui mijote »
 
 ### Casserole : « Ça mijote » (interactif)
-« Ce que je cherche · cochez pour monter le plat ». Chaque case cochée ajoute une couche au plat de lasagnes (le plat à gratin de mamie) :
-1. Être sur plusieurs projets à la fois
-2. Une équipe qui fait confiance et laisse de la liberté
-3. De la créativité, un univers stimulant
-4. Du contact humain, des rencontres
+> Mes projets du moment, à feu vif ou à feu doux.
 
-Quand tout est coché : la vapeur monte, « On passe à table ? » et un bouton « Discutons » (ouvre le contact).
+La cuisinière vue de dessus, un feu par projet, une casserole sur chaque feu. Mention : Mis à jour le **[date]**.
+- **Ce site** : feu vif, presque prêt. « Le studio que vous visitez, construit avec Claude Code. » **[À ÉCRIRE : une ligne de plus]**
+- **Automatisation** : feu doux, ça démarre. **[À ÉCRIRE : une ou deux lignes]**
+- **Dashboard** : feu doux, ça démarre. **[À ÉCRIRE : une ou deux lignes]**
+
+Toucher une casserole affiche son projet en dessous. Un projet prêt quitte le feu et gagne son lien (« Goûter le projet ↗ »).
+Ligne du bas : Touchez une casserole. Quand un projet est prêt, il quitte le feu et gagne son lien.
+
+### Four : « La recette » (interactif)
+« Ce que je cherche. Cochez pour monter le plat. » Le plat à gratin de mamie est dans le four ; chaque case cochée ajoute une couche de lasagnes, dans l'ordre où on coche :
+1. Être sur plusieurs projets à la fois (pâtes)
+2. Une équipe qui fait confiance et laisse de la liberté (sauce tomate)
+3. De la créativité, un univers stimulant (béchamel)
+4. Du contact humain, des rencontres (gratin)
+
+Quand tout est coché : le four s'allume, le plat gratine, la vapeur monte, « On passe à table ? » et un bouton « Discutons ! » (ouvre le contact).
 Ligne du bas : Postes visés : communication, com digitale, chef de projet, événementiel, marque employeur · Lyon et sa région
-
-### Four : « Au four »
-> Ce qui cuit en ce moment, et ce qui attend son tour.
-
-Minuteur · **[date]**. Trois plats, plus ou moins dorés selon l'avancement :
-- **Ce site** : presque cuit (plat doré)
-- **Automatisation** : bientôt (plat cru)
-- **Dashboard** : bientôt (plat cru)
-
-Chaque plat est cliquable ; un projet terminé sort du four et gagne son lien.
 
 ### Frigo : « Laissez un aimant » (interactif)
 Le visiteur choisit un aimant parmi six ; il se colle sur la porte du frigo. Aucun texte libre, donc rien à modérer.
