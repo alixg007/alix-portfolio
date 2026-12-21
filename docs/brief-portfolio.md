@@ -39,9 +39,10 @@ En deux minutes, on comprend qui est Alix, ce qui l'intéresse et pourquoi on au
 | Salon | Boule à facettes | L'humeur du moment : le salon passe en mode sombre, 3 titres s'affichent |
 | Salon | Vidéoprojecteur | Les 14 films préférés, un à la fois sur l'écran |
 | Salon | Valise | Les voyages : Vietnam, Amsterdam, montagne, randonnée, avec photos |
+| Salon | Poupée sur le canapé (Alix) | « C'est moi, Alix » : présentation courte, quatre qualités, infos pratiques, Discutons et CV |
 | Salon | Table du salon, un peu en bazar | Les hobbies : Rummikub, deux livres, un téléphone avec un message de mamie, mots mêlés, plante, tisane et bougie, plan de Lyon. Pas de bulles |
-| Kitchenette | Casserole « Ça mijote » | Ce qu'Alix cherche : on coche, un plat de lasagnes se monte couche par couche, puis « On passe à table ? » |
-| Kitchenette | Four allumé | Les projets en cours, comme des plats plus ou moins dorés |
+| Kitchenette | Casserole « Ça mijote » | Les projets en cours : un feu par projet, feu vif = presque prêt, feu doux = ça démarre |
+| Kitchenette | Four « La recette » | Ce qu'Alix cherche : on coche, un plat de lasagnes se monte couche par couche dans le four, puis « On passe à table ? » |
 | Kitchenette | Frigo et aimants | Le visiteur colle un aimant choisi parmi six (aucun texte libre, rien à modérer) |
 | Barre de contact | Machine à écrire | Bouton e-mail (adresse non affichée), LinkedIn, CV |
 | Partout | Inventaire | Fine bande en bas, au-dessus de la barre de contact, objets à faire défiler |
@@ -86,6 +87,7 @@ Les textes exacts de chaque objet sont dans **`docs/contenu-studio.md`**. La str
 | Casserole « Ça mijote » | 69,6 % | 29,4 % | 3,7 % | 6,7 % |
 | Four | 70,4 % | 39,1 % | 5,4 % | 9 % |
 | Valise ouverte | 78 % | 48,1 % | 11,2 % | 16,5 % |
+| Poupée sur le canapé | [à mesurer] | | | |
 
   Le mug vert (environ 27,5 % / 51 %) n'est pas cliquable. La contact reste dans la barre de contact (machine à écrire), hors de l'image.
 - Les zones sont **invisibles** par-dessus les objets, avec un léger contour et une étiquette **au survol et au focus clavier**. Un réglage permet de les afficher pour les ajuster.
